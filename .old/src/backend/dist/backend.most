@@ -1,0 +1,86 @@
+// Version: 4.0.0
+type AccessControlState__204832294 =
+  {
+    var adminAssigned : Bool;
+    userRoles : Map__325781230<Principal, UserRole__256279894>
+  };
+type Data__665548332<K, V> =
+  {var count : Nat__428897543; kvs : [var ?(K, V)]};
+type EntryId__144056575 = Nat;
+type EntryId__93550360 = EntryId__144056575;
+type Entry__168702601 =
+  {
+    amount : Nat;
+    createdAt : Int;
+    description : Text;
+    id : Nat;
+    sheetId : Nat;
+    transactionType : TransactionType__337436669
+  };
+type Entry__436959701 =
+  {
+    amount : Nat;
+    createdAt : Timestamp__884806187;
+    description : Text;
+    id : EntryId__93550360;
+    sheetId : SheetId__165708940;
+    transactionType : TransactionType__453504482
+  };
+type Internal__617616743<K, V> =
+  {children : [var ?Node__400757006<K, V>]; data : Data__665548332<K, V>};
+type Leaf__911158411<K, V> = {data : Data__665548332<K, V>};
+type LedgerState__229218220 = {var nextEntryId : Nat; var nextSheetId : Nat};
+type Map__30440623<K, V> =
+  {var root : Node__400757006<K, V>; var size : Nat__428897543};
+type Map__325781230<K, V> = Map__51224778<K, V>;
+type Map__51224778<K, V> = Map__30440623<K, V>;
+type Nat__428897543 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__769816496 =
+  {
+    accessControlState : AccessControlState__204832294;
+    entries : Map__325781230<Nat, Entry__168702601>;
+    sheets : Map__325781230<Nat, Sheet__344644938>;
+    state : LedgerState__229218220
+  };
+type Node__400757006<K, V> =
+  {#internal : Internal__617616743<K, V>; #leaf : Leaf__911158411<K, V>};
+type OldActor__512397517 = {};
+type SheetId__165708940 = SheetId__833995200;
+type SheetId__833995200 = Nat;
+type Sheet__344644938 =
+  {createdAt : Int; date : Text; id : Nat; name : Text; owner : Principal};
+type Sheet__747728244 =
+  {
+    createdAt : Timestamp__884806187;
+    date : Text;
+    id : SheetId__165708940;
+    name : Text;
+    owner : Principal
+  };
+type Timestamp__301639476 = Int;
+type Timestamp__884806187 = Timestamp__301639476;
+type TransactionType__337436669 = {#moneyIn; #moneyOut};
+type TransactionType__453504482 = {#moneyIn; #moneyOut};
+type UserRole__256279894 = {#admin; #guest; #user};
+{
+  "00000000_000000" : OldActor__512397517 -> NewActor__769816496
+}
+actor  {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__325781230<Principal, UserRole__256279894>
+    };
+  stable entries :
+    {
+      var root : Node__400757006<EntryId__93550360, Entry__436959701>;
+      var size : Nat__428897543
+    };
+  stable sheets :
+    {
+      var root : Node__400757006<SheetId__165708940, Sheet__747728244>;
+      var size : Nat__428897543
+    };
+  stable state : {var nextEntryId : Nat; var nextSheetId : Nat}
+};

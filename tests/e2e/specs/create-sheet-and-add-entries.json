@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "create-sheet-and-add-entries",
+    "kind": "interactive",
+    "goal": "Create a Grocery sheet, add a money out and a money in entry, and see the totals",
+    "requirementIndexes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "acceptanceCriteriaIndexes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "steps": [
+      "Sign in",
+      "Press Create",
+      "Create a sheet named Grocery and press Start",
+      "Add an entry Vegetables as Money Out 120 and press Add",
+      "Add an entry Cash Received as Money In 500 and press Add",
+      "Reload the page",
+      "Open the Grocery sheet"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "ഉമ്മച്ചി വെബ്"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "പുതിയ ഷീറ്റ്"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Grocery"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Vegetables"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "Cash Received"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "₹500"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "₹120"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "₹380"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "ഉമ്മച്ചി വെബ്"
+      },
+      {
+        "afterStep": 6,
+        "expectText": "Vegetables"
+      },
+      {
+        "afterStep": 6,
+        "expectText": "₹380"
+      }
+    ]
+  }
+}

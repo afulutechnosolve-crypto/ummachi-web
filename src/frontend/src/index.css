@@ -1,0 +1,161 @@
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Fraunces", serif;
+    --font-body: "General Sans", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --radius: 0.875rem;
+
+    --background: 0.965 0.018 78; /* warm parchment cream */
+    --foreground: 0.24 0.035 45; /* deep cocoa ink */
+    --card: 0.995 0.006 80; /* near-white warm card */
+    --card-foreground: 0.24 0.035 45;
+    --popover: 0.995 0.006 80;
+    --popover-foreground: 0.24 0.035 45;
+
+    --primary: 0.42 0.13 32; /* deep terracotta clay */
+    --primary-foreground: 0.98 0.01 60;
+
+    --secondary: 0.92 0.028 76;
+    --secondary-foreground: 0.3 0.04 48;
+    --muted: 0.92 0.024 76;
+    --muted-foreground: 0.47 0.03 50;
+
+    --accent: 0.56 0.11 152; /* grounded leaf green */
+    --accent-foreground: 0.98 0.01 152;
+
+    --destructive: 0.5 0.2 27;
+    --destructive-foreground: 0.98 0.01 60;
+
+    --success: 0.52 0.13 150;
+    --success-foreground: 0.98 0.01 150;
+    --warning: 0.72 0.15 70;
+    --warning-foreground: 0.24 0.05 70;
+
+    --border: 0.88 0.026 74;
+    --input: 0.88 0.026 74;
+    --ring: 0.42 0.13 32;
+
+    --chart-1: 0.55 0.14 32;
+    --chart-2: 0.56 0.11 152;
+    --chart-3: 0.7 0.14 70;
+    --chart-4: 0.5 0.09 250;
+    --chart-5: 0.62 0.13 20;
+
+    --sidebar: 0.955 0.02 78;
+    --sidebar-foreground: 0.24 0.035 45;
+    --sidebar-primary: 0.42 0.13 32;
+    --sidebar-primary-foreground: 0.98 0.01 60;
+    --sidebar-accent: 0.92 0.028 76;
+    --sidebar-accent-foreground: 0.3 0.04 48;
+    --sidebar-border: 0.88 0.026 74;
+    --sidebar-ring: 0.42 0.13 32;
+  }
+
+  .dark {
+    --background: 0.19 0.02 48; /* warm charcoal */
+    --foreground: 0.93 0.012 70;
+    --card: 0.235 0.022 48;
+    --card-foreground: 0.93 0.012 70;
+    --popover: 0.235 0.022 48;
+    --popover-foreground: 0.93 0.012 70;
+
+    --primary: 0.72 0.14 45; /* warm amber clay */
+    --primary-foreground: 0.19 0.02 48;
+
+    --secondary: 0.28 0.024 48;
+    --secondary-foreground: 0.86 0.012 68;
+    --muted: 0.28 0.024 48;
+    --muted-foreground: 0.66 0.016 60;
+
+    --accent: 0.68 0.13 152;
+    --accent-foreground: 0.19 0.02 48;
+
+    --destructive: 0.62 0.19 27;
+    --destructive-foreground: 0.19 0.02 48;
+
+    --success: 0.68 0.14 150;
+    --success-foreground: 0.19 0.02 48;
+    --warning: 0.78 0.15 75;
+    --warning-foreground: 0.19 0.02 48;
+
+    --border: 0.32 0.026 48;
+    --input: 0.32 0.026 48;
+    --ring: 0.72 0.14 45;
+
+    --chart-1: 0.72 0.14 45;
+    --chart-2: 0.68 0.13 152;
+    --chart-3: 0.78 0.15 75;
+    --chart-4: 0.6 0.1 250;
+    --chart-5: 0.7 0.14 20;
+
+    --sidebar: 0.22 0.02 48;
+    --sidebar-foreground: 0.93 0.012 70;
+    --sidebar-primary: 0.72 0.14 45;
+    --sidebar-primary-foreground: 0.19 0.02 48;
+    --sidebar-accent: 0.28 0.024 48;
+    --sidebar-accent-foreground: 0.86 0.012 68;
+    --sidebar-border: 0.32 0.026 48;
+    --sidebar-ring: 0.72 0.14 45;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition-property: color, background-color, border-color,
+      text-decoration-color, fill, stroke, outline-color, opacity, box-shadow,
+      transform, filter, backdrop-filter;
+    transition-duration: 0.3s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .shadow-subtle {
+    box-shadow: 0 1px 2px oklch(0.24 0.035 45 / 0.05), 0 4px 14px
+      oklch(0.24 0.035 45 / 0.06);
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 2px 6px oklch(0.24 0.035 45 / 0.07), 0 12px 32px
+      oklch(0.24 0.035 45 / 0.1);
+  }
+
+  .bg-warm-glow {
+    background-image: radial-gradient(
+      120% 90% at 50% -10%,
+      oklch(0.95 0.035 72) 0%,
+      oklch(0.965 0.018 78) 55%
+    );
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}

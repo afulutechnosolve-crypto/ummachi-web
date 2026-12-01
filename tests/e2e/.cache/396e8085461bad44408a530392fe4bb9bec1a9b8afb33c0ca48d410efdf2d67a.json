@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T01:52:58.867Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"Grocery\" into textbox \"ഷീറ്റിന്റെ പേര് Sheet Name\" in \"പുതിയ ഷീറ്റ്\"",
+        "target": {
+          "role": "textbox",
+          "name": "ഷീറ്റിന്റെ പേര് Sheet Name",
+          "placeholder": "വീട്ടുചെലവുകൾ",
+          "within": "പുതിയ ഷീറ്റ്"
+        },
+        "value": "Grocery"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"തുടങ്ങുക Start\" in \"പുതിയ ഷീറ്റ്\"",
+        "target": {
+          "role": "button",
+          "name": "തുടങ്ങുക Start",
+          "text": "തുടങ്ങുക",
+          "within": "പുതിയ ഷീറ്റ്"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "create-sheet-and-add-entries.e2e.ts::create-sheet-and-add-entries",
+      "targetId": "web",
+      "instructionDigest": "252d37eda117f653ab43cdaa73086221d146b736bbbd1c6c3493b7b248dfd85d",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Typed \"Grocery\" into the New Sheet name field and pressed Start. The app saved and navigated to /sheet/0, which shows the heading \"Grocery\" with date 1 ഡിസംബർ 2026 and the Add Entry form (Item, Money Out/Money In, Amount, Add).",
+    "startPath": "/",
+    "endPath": "/sheet/0",
+    "endAnchors": [
+      {
+        "role": "heading",
+        "name": "ഉമ്മച്ചി വെബ്"
+      },
+      {
+        "text": "Ummachi Web"
+      },
+      {
+        "role": "button",
+        "name": "Sign out"
+      },
+      {
+        "role": "link",
+        "name": "ഹോം / Home"
+      },
+      {
+        "role": "heading",
+        "name": "Grocery"
+      },
+      {
+        "text": "തിരുത്തുക"
+      },
+      {
+        "role": "heading",
+        "name": "പുതിയ ഇടപാട്Add Entry"
+      },
+      {
+        "text": "Item / Description"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "heading",
+        "name": "പുതിയ ഷീറ്റ്"
+      },
+      {
+        "text": "New Sheet"
+      },
+      {
+        "text": "Sheet Name"
+      },
+      {
+        "role": "textbox",
+        "name": "ഷീറ്റിന്റെ പേര് Sheet Name",
+        "placeholder": "വീട്ടുചെലവുകൾ",
+        "value": "വീട്ടുചെലവുകൾ · 1 ഡിസംബർ"
+      },
+      {
+        "text": "Date"
+      },
+      {
+        "text": "Start"
+      },
+      {
+        "text": "Cancel"
+      },
+      {
+        "text": "Close"
+      }
+    ],
+    "endWaitMs": 11236,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

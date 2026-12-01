@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T01:52:58.869Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"Cash Received\" into textbox \"ഇനം / വിവരണം Item / Description\"",
+        "target": {
+          "role": "textbox",
+          "name": "ഇനം / വിവരണം Item / Description",
+          "placeholder": "പച്ചക്കറി, പാൽ, ലഭിച്ച പണം…"
+        },
+        "value": "Cash Received"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"വരവ് Money In\" in \"ചെലവ്\"",
+        "target": {
+          "role": "button",
+          "name": "വരവ് Money In",
+          "within": "ചെലവ്"
+        }
+      },
+      {
+        "name": "type",
+        "summary": "type \"500\" into spinbutton \"തുക Amount\"",
+        "target": {
+          "role": "spinbutton",
+          "name": "തുക Amount",
+          "placeholder": "0"
+        },
+        "value": "500"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"ചേർക്കുക Add\"",
+        "target": {
+          "role": "button",
+          "name": "ചേർക്കുക Add"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "create-sheet-and-add-entries.e2e.ts::create-sheet-and-add-entries",
+      "targetId": "web",
+      "instructionDigest": "a8a41004a426fe9bb73786d5b95eca3c6a1c00a053125f96a221842142b1026e",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Added entry \"Cash Received\" as Money In 500 and pressed Add. The list now shows \"Cash Received വരവ് / Money In +₹500\" alongside Vegetables; Payment In ₹500, Payment Out ₹120, Net Balance ₹380 (Positive).",
+    "startPath": "/sheet/0",
+    "endPath": "/sheet/0",
+    "endAnchors": [
+      {
+        "text": "Cash Received"
+      },
+      {
+        "text": "വരവ് / Money In"
+      },
+      {
+        "text": "+₹500"
+      },
+      {
+        "role": "button",
+        "name": "Edit Cash Received"
+      },
+      {
+        "role": "button",
+        "name": "Delete Cash Received"
+      },
+      {
+        "text": "₹500"
+      },
+      {
+        "text": "₹380"
+      },
+      {
+        "text": "ലാഭം / Positive"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "₹0"
+      },
+      {
+        "text": "-₹120"
+      },
+      {
+        "text": "കുറവ് / Negative"
+      },
+      {
+        "role": "button",
+        "name": "ചെലവ് Money Out",
+        "states": [
+          "pressed"
+        ]
+      },
+      {
+        "role": "button",
+        "name": "വരവ് Money In"
+      }
+    ],
+    "endWaitMs": 10867,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

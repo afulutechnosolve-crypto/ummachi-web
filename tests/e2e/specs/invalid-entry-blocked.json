@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "invalid-entry-blocked",
+    "kind": "interactive",
+    "goal": "An entry with no description or a zero amount is refused with a bilingual message",
+    "requirementIndexes": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "acceptanceCriteriaIndexes": [
+      6
+    ],
+    "steps": [
+      "Sign in",
+      "Open the Grocery sheet",
+      "Press Add with the entry form empty"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "ഉമ്മച്ചി വെബ്"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Vegetables"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "ഇനം"
+      }
+    ]
+  }
+}

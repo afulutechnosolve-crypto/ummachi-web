@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "edit-and-delete-entry",
+    "kind": "interactive",
+    "goal": "Edit an entry amount and delete an entry, with totals updating each time",
+    "requirementIndexes": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      23,
+      24,
+      25
+    ],
+    "acceptanceCriteriaIndexes": [
+      5
+    ],
+    "steps": [
+      "Sign in",
+      "Open the Grocery sheet",
+      "Edit the Vegetables entry to amount 200 and save",
+      "Delete the Cash Received entry and confirm"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "ഉമ്മച്ചി വെബ്"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Vegetables"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "₹200"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "₹0"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "-₹200"
+      }
+    ]
+  }
+}

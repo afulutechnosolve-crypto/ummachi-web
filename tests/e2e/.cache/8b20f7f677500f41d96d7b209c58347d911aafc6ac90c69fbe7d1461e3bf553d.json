@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T01:50:45.306Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Sign in with Internet Identity\" in \"ഉമ്മച്ചി വെബ്\"",
+        "target": {
+          "role": "button",
+          "name": "Sign in with Internet Identity",
+          "within": "ഉമ്മച്ചി വെബ്"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "invalid-entry-blocked.e2e.ts::invalid-entry-blocked",
+      "targetId": "web",
+      "instructionDigest": "ca2b1de6182ade95086df370d03487fdf548e50f1dc4620ae36130f0b079e005",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Signed in with Internet Identity; the app now shows the signed-in home with \"Welcome, Ummachi\", a Sign out button, and the Grocery sheet listed.",
+    "startPath": "/",
+    "endPath": "/",
+    "endAnchors": [
+      {
+        "text": "Ummachi Web"
+      },
+      {
+        "role": "button",
+        "name": "Sign out"
+      },
+      {
+        "role": "heading",
+        "name": "സ്വാഗതം, ഉമ്മച്ചി! 👋"
+      },
+      {
+        "text": "Welcome, Ummachi"
+      },
+      {
+        "role": "heading",
+        "name": "എന്റെ ഷീറ്റുകൾMy Sheets"
+      },
+      {
+        "role": "heading",
+        "name": "Grocery"
+      },
+      {
+        "text": "1 ഡിസംബർ 2026"
+      },
+      {
+        "text": "വരവ് / IN"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Sign in with Internet Identity to open your private daily ledger. / നിങ്ങളുടെ സ്വകാര്യ ലെഡ്ജർ തുറക്കാൻ സൈൻ ഇൻ ചെയ്യുക."
+      },
+      {
+        "role": "button",
+        "name": "Sign in with Internet Identity"
+      },
+      {
+        "role": "region",
+        "name": "Sign in"
+      }
+    ],
+    "endWaitMs": 20595,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

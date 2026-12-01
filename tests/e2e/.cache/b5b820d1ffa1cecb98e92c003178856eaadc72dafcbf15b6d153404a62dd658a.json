@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T01:52:58.868Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"Vegetables\" into textbox \"ഇനം / വിവരണം Item / Description\"",
+        "target": {
+          "role": "textbox",
+          "name": "ഇനം / വിവരണം Item / Description",
+          "placeholder": "പച്ചക്കറി, പാൽ, ലഭിച്ച പണം…"
+        },
+        "value": "Vegetables"
+      },
+      {
+        "name": "type",
+        "summary": "type \"120\" into spinbutton \"തുക Amount\"",
+        "target": {
+          "role": "spinbutton",
+          "name": "തുക Amount",
+          "placeholder": "0"
+        },
+        "value": "120"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"ചേർക്കുക Add\"",
+        "target": {
+          "role": "button",
+          "name": "ചേർക്കുക Add"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "create-sheet-and-add-entries.e2e.ts::create-sheet-and-add-entries",
+      "targetId": "web",
+      "instructionDigest": "5712fcc8fe5df3fc442b541a5810284a54be675fe263d41d3c49e4e694daa191",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Typed \"Vegetables\" into Item, 120 into Amount (Money Out was already selected) and pressed Add. The entry now appears in the list as \"Vegetables ചെലവ് / Money Out −₹120\"; Payment Out shows ₹120 and Net Balance -₹120.",
+    "startPath": "/sheet/0",
+    "endPath": "/sheet/0",
+    "endAnchors": [
+      {
+        "text": "Vegetables"
+      },
+      {
+        "text": "ചെലവ് / Money Out"
+      },
+      {
+        "text": "−₹120"
+      },
+      {
+        "role": "button",
+        "name": "Edit Vegetables"
+      },
+      {
+        "role": "button",
+        "name": "Delete Vegetables"
+      },
+      {
+        "text": "₹120"
+      },
+      {
+        "text": "-₹120"
+      },
+      {
+        "text": "കുറവ് / Negative"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "heading",
+        "name": "ഇനി ആദ്യത്തെ ഇടപാട് ചേർക്കാം"
+      },
+      {
+        "text": "Add your first entry"
+      },
+      {
+        "text": "മുകളിലെ ഫോമിൽ ഇനം എഴുതി, ചെലവ് അല്ലെങ്കിൽ വരവ് തിരഞ്ഞെടുത്ത്, തുക നൽകി ചേർക്കുക ബട്ടൺ അമർത്തുക."
+      },
+      {
+        "text": "Fill the form above, pick Expense or Money In, enter the amount and tap Add."
+      },
+      {
+        "text": "ലാഭം / Positive"
+      }
+    ],
+    "endWaitMs": 11346,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

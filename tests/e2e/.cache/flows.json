@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "flows": {
+    "create-sheet-and-add-entries": {
+      "flowId": "create-sheet-and-add-entries",
+      "specDigest": "7e83242d4c7dff507fe927cfc1c59df20940c976ae75ed848a6b1dd524bcdda3",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T01:53:46.163Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "6911cbe3b95aa00a6015d6cae38ebfde5367eba44c1324bb5eda4df7f300830b.json",
+        "fd9803e76416cd93ee580d8f79f1897ad9a65f76143f8afb9ddd320ad8469153.json",
+        "396e8085461bad44408a530392fe4bb9bec1a9b8afb33c0ca48d410efdf2d67a.json",
+        "b5b820d1ffa1cecb98e92c003178856eaadc72dafcbf15b6d153404a62dd658a.json",
+        "54d985a5cf77b8c71f636db482b80c46e9d8590e20052b6cc6703b6faf4842aa.json"
+      ],
+      "noChangeSteps": [
+        6
+      ],
+      "ranAfter": [],
+      "ranWith": []
+    },
+    "edit-and-delete-entry": {
+      "flowId": "edit-and-delete-entry",
+      "specDigest": "64c07a81d7a0685fb0368a753b2e9b215c64f49c5dab7a05bfeeb4dad09d3d5c",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T01:53:46.163Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "f7dc8ed39a60e67190ff8f50b5588cdcdbcbc26c83b4b81b0f2ba0c508a0a558.json",
+        "60f39786dadc62b9812132386e481ef37a609db04358ccb3b858b66bb0ad2d7e.json",
+        "136e02d6de8c5dd3478404c3be425d3ed27ac212c4aed43db8a460edd3042317.json",
+        "03c25f0b271512eec4b5d86148fe65ba42d60a927f6ab558f090df3e4d54cbbf.json"
+      ],
+      "ranAfter": [
+        "create-sheet-and-add-entries"
+      ],
+      "ranWith": [
+        "create-sheet-and-add-entries"
+      ]
+    },
+    "invalid-entry-blocked": {
+      "flowId": "invalid-entry-blocked",
+      "specDigest": "b82749d5ceabeb33393ab7270fa65c1e0e8365e811daa1f1f9e078d97318d869",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T01:53:46.169Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "8b20f7f677500f41d96d7b209c58347d911aafc6ac90c69fbe7d1461e3bf553d.json",
+        "4a8dd46bd69ccb8c42df3f2c97d237e1167d91dd5121115dc3a061163a27e818.json"
+      ],
+      "ranAfter": [
+        "create-sheet-and-add-entries",
+        "edit-and-delete-entry"
+      ],
+      "ranWith": [
+        "create-sheet-and-add-entries",
+        "edit-and-delete-entry"
+      ]
+    }
+  }
+}

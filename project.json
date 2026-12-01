@@ -1,0 +1,20 @@
+{
+  "overview": "A warm, bilingual Malayalam and English daily expense ledger for recording money in and money out in rupees.",
+  "features": [
+    "Home screen listing saved daily sheets newest first with totals in ₹",
+    "Large Create button to start a new daily sheet with a name and date",
+    "Add money in and money out entries with a numeric amount keypad",
+    "Edit or delete any entry with confirmation",
+    "Pinned summary bar showing total in, total out and net balance",
+    "All sheets saved and reopenable anytime"
+  ],
+  "category": "expense-tracker",
+  "tags": [
+    "finance",
+    "ledger",
+    "expenses",
+    "malayalam",
+    "mobile-first"
+  ],
+  "last_updated": "2026-12-01T01:42:17.034Z"
+}

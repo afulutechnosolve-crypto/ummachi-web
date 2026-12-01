@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T01:50:14.698Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Grocery 1 ഡിസംബർ 2026 വരവ് / IN ₹500 ചെ…\" in \"Grocery\"",
+        "target": {
+          "role": "link",
+          "name": "Grocery 1 ഡിസംബർ 2026 വരവ് / IN ₹500 ചെലവ് / OUT ₹120 ബാക്കി / BALANCE ₹380",
+          "within": "Grocery"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "edit-and-delete-entry.e2e.ts::edit-and-delete-entry",
+      "targetId": "web",
+      "instructionDigest": "3a383f6cae7412c1d0cccebe66c56016bf43885c5d534798ab662d93b3e9802a",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Opened the Grocery sheet from the home list; the sheet page (/sheet/0) shows heading \"Grocery\", date 1 ഡിസംബർ 2026, the Add Entry form, and entries Cash Received +₹500 and Vegetables −₹120 with Edit/Delete buttons.",
+    "startPath": "/",
+    "endPath": "/sheet/0",
+    "endAnchors": [
+      {
+        "role": "link",
+        "name": "ഹോം / Home"
+      },
+      {
+        "text": "തിരുത്തുക"
+      },
+      {
+        "role": "heading",
+        "name": "പുതിയ ഇടപാട്Add Entry"
+      },
+      {
+        "text": "Item / Description"
+      },
+      {
+        "role": "textbox",
+        "name": "ഇനം / വിവരണം Item / Description",
+        "placeholder": "പച്ചക്കറി, പാൽ, ലഭിച്ച പണം…"
+      },
+      {
+        "text": "ഉദാ: പച്ചക്കറി · Vegetables · പാൽ · Milk · ലഭിച്ച പണം · Cash Received"
+      },
+      {
+        "text": "തരംType"
+      },
+      {
+        "text": "ചെലവ്"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "heading",
+        "name": "സ്വാഗതം, ഉമ്മച്ചി! 👋"
+      },
+      {
+        "text": "Welcome, Ummachi"
+      },
+      {
+        "role": "heading",
+        "name": "എന്റെ ഷീറ്റുകൾMy Sheets"
+      },
+      {
+        "text": "വരവ് / IN"
+      },
+      {
+        "text": "ചെലവ് / OUT"
+      },
+      {
+        "text": "ബാക്കി / BALANCE"
+      },
+      {
+        "text": "പുതിയ ഷീറ്റ്"
+      },
+      {
+        "text": "New Sheet"
+      }
+    ],
+    "endWaitMs": 10780,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

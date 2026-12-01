@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T01:50:14.699Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Edit Vegetables\" in \"Vegetables\"",
+        "target": {
+          "role": "button",
+          "name": "Edit Vegetables",
+          "within": "Vegetables"
+        }
+      },
+      {
+        "name": "type",
+        "summary": "type \"200\" into spinbutton \"തുക / Amount\" in \"ഇടപാട് തിരുത്തുക\"",
+        "target": {
+          "role": "spinbutton",
+          "name": "തുക / Amount",
+          "within": "ഇടപാട് തിരുത്തുക"
+        },
+        "value": "200"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"സേവ് ചെയ്യുക Save\" in \"ഇടപാട് തിരുത്തുക\"",
+        "target": {
+          "role": "button",
+          "name": "സേവ് ചെയ്യുക Save",
+          "text": "സേവ് ചെയ്യുക",
+          "within": "ഇടപാട് തിരുത്തുക"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "edit-and-delete-entry.e2e.ts::edit-and-delete-entry",
+      "targetId": "web",
+      "instructionDigest": "2bf3f42ac9232d5a993df4f52902f73833040ff46179a169adc0fb2502b6b652",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Opened Edit on the Vegetables entry, changed amount from 120 to 200, and saved. The dialog closed and the entry now shows Vegetables −₹200; Payment Out is ₹200 and Net Balance ₹300.",
+    "startPath": "/sheet/0",
+    "endPath": "/sheet/0",
+    "endAnchors": [
+      {
+        "text": "−₹200"
+      },
+      {
+        "text": "₹200"
+      },
+      {
+        "text": "₹300"
+      },
+      {
+        "role": "listitem",
+        "name": "Vegetables ചെലവ് / Money Out −₹200 Edit Vegetables Delete Vegetables"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "−₹120"
+      },
+      {
+        "text": "₹120"
+      },
+      {
+        "text": "₹380"
+      },
+      {
+        "role": "listitem",
+        "name": "Vegetables ചെലവ് / Money Out −₹120 Edit Vegetables Delete Vegetables"
+      }
+    ],
+    "endWaitMs": 11200,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
