@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T02:44:38.683Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"പുതിയ ഷീറ്റ് New Sheet\"",
+        "target": {
+          "role": "button",
+          "name": "പുതിയ ഷീറ്റ് New Sheet"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "offline-indicator.e2e.ts::offline-indicator",
+      "targetId": "web",
+      "instructionDigest": "7c314822aea9745363ec340eb83563eee56a1b7c5aa934aaedfe60334c3ff3fb",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Pressed the \"പുതിയ ഷീറ്റ് New Sheet\" button; the \"പുതിയ ഷീറ്റ്\" dialog opened with a Sheet Name field (prefilled \"വീട്ടുചെലവുകൾ · 1 ഡിസംബർ\"), a date button \"1 ഡിസംബർ 2026\", and Start/Cancel buttons. No values were entered.",
+    "startPath": "/",
+    "endPath": "/",
+    "endAnchors": [
+      {
+        "role": "heading",
+        "name": "പുതിയ ഷീറ്റ്"
+      },
+      {
+        "text": "Sheet Name"
+      },
+      {
+        "role": "textbox",
+        "name": "ഷീറ്റിന്റെ പേര് Sheet Name",
+        "placeholder": "വീട്ടുചെലവുകൾ",
+        "value": "വീട്ടുചെലവുകൾ · 1 ഡിസംബർ"
+      },
+      {
+        "text": "Date"
+      },
+      {
+        "text": "Start"
+      },
+      {
+        "text": "Cancel"
+      },
+      {
+        "text": "Close"
+      },
+      {
+        "role": "dialog",
+        "name": "പുതിയ ഷീറ്റ്"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "heading",
+        "name": "ഉമ്മച്ചി വെബ്"
+      },
+      {
+        "text": "Ummachi Web"
+      },
+      {
+        "role": "button",
+        "name": "Sign out"
+      },
+      {
+        "role": "heading",
+        "name": "സ്വാഗതം, ഉമ്മച്ചി! 👋"
+      },
+      {
+        "text": "Welcome, Ummachi"
+      },
+      {
+        "role": "heading",
+        "name": "എന്റെ ഷീറ്റുകൾMy Sheets"
+      },
+      {
+        "role": "heading",
+        "name": "Offline Test"
+      },
+      {
+        "text": "വരവ് / IN"
+      }
+    ],
+    "endWaitMs": 10865,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

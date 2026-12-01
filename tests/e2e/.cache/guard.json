@@ -1,6 +1,19 @@
 {
   "version": 1,
   "flows": {
+    "app-loads-with-icon": {
+      "plan": [
+        "20af0dae0a799848",
+        "262429cf56dd4314",
+        "3d2a668e14f34bef",
+        "7310aed8e7c62306",
+        "7c8767ab28f81c17",
+        "8d000e1f4c73eb41",
+        "c01ba09e3be36261",
+        "de2a9b7212b4f137"
+      ],
+      "last": "passed"
+    },
     "create-sheet-and-add-entries": {
       "plan": [
         "0388e3f1dd234a58",
@@ -44,23 +57,32 @@
       ],
       "last": "passed"
     },
+    "create-sheet-and-entry": {
+      "plan": [
+        "09ae662bb8ca56ed",
+        "161384d97cc6ce2e",
+        "2fb720358652ce50",
+        "3e12e5565585e345",
+        "45bf4fc7b7ade443",
+        "7050d858775f8fac",
+        "779074664c1dd870",
+        "8383120223fc2e0d",
+        "be220eb1125a90b5",
+        "c34ec76624c9e01f",
+        "c7b869521d3eadb7",
+        "e2b714be7da8578c",
+        "fbb70ae3bca87420"
+      ],
+      "last": "passed"
+    },
     "edit-and-delete-entry": {
       "plan": [
-        "0388e3f1dd234a58",
-        "0534c664997ae840",
-        "0eb5ddde88c6f6b0",
-        "11f1c18109ba488a",
-        "478e739f5ca0b54e",
-        "5171a1966fcf6315",
-        "531028c014127ffa",
-        "643bc0384dc00f9f",
-        "84b1ceaf06ea5b9a",
-        "978aee187952fa18",
-        "a6c967856895b073",
-        "b463fe8830250a0d",
-        "bb0693fddbc1479e",
-        "c78ac1c2f8d07076",
-        "f3895662557b5769"
+        "0333888d8368eb2e",
+        "2fb720358652ce50",
+        "7050d858775f8fac",
+        "779074664c1dd870",
+        "8383120223fc2e0d",
+        "a44ce03809468855"
       ],
       "last": "passed"
     },
@@ -77,11 +99,33 @@
         "f3895662557b5769"
       ],
       "last": "passed"
+    },
+    "offline-indicator": {
+      "plan": [
+        "161384d97cc6ce2e",
+        "2fb720358652ce50",
+        "8383120223fc2e0d",
+        "a7f908b35ef6b30b"
+      ],
+      "last": "passed"
+    },
+    "second-user-isolation": {
+      "plan": [
+        "02d40bcdc9a22b50",
+        "24a695a27fe094ff",
+        "39277ed604afb716",
+        "4397f618a98dde05"
+      ],
+      "last": "passed"
     }
   },
   "order": [
     "create-sheet-and-add-entries",
+    "invalid-entry-blocked",
+    "app-loads-with-icon",
+    "create-sheet-and-entry",
     "edit-and-delete-entry",
-    "invalid-entry-blocked"
+    "offline-indicator",
+    "second-user-isolation"
   ]
 }

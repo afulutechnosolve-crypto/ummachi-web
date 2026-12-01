@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T02:44:24.788Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Edit Vegetables\" in \"Vegetables\"",
+        "target": {
+          "role": "button",
+          "name": "Edit Vegetables",
+          "within": "Vegetables"
+        }
+      },
+      {
+        "name": "type",
+        "summary": "type \"Milk\" into textbox \"ഇനം / വിവരണം\" in \"ഇടപാട് തിരുത്തുക\"",
+        "target": {
+          "role": "textbox",
+          "name": "ഇനം / വിവരണം",
+          "within": "ഇടപാട് തിരുത്തുക"
+        },
+        "value": "Milk"
+      },
+      {
+        "name": "type",
+        "summary": "type \"100\" into spinbutton \"തുക / Amount\" in \"ഇടപാട് തിരുത്തുക\"",
+        "target": {
+          "role": "spinbutton",
+          "name": "തുക / Amount",
+          "within": "ഇടപാട് തിരുത്തുക"
+        },
+        "value": "100"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"സേവ് ചെയ്യുക Save\" in \"ഇടപാട് തിരുത്തുക\"",
+        "target": {
+          "role": "button",
+          "name": "സേവ് ചെയ്യുക Save",
+          "text": "സേവ് ചെയ്യുക",
+          "within": "ഇടപാട് തിരുത്തുക"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "edit-and-delete-entry.e2e.ts::edit-and-delete-entry",
+      "targetId": "web",
+      "instructionDigest": "f80fae00b2d6769f8f5f4f529448976ae82797de15be4a3910aee15f26387687",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Opened Edit on the \"Vegetables\" entry, changed the description to \"Milk\" and amount to 100, and saved. The entry list now shows \"Milk\" (Money Out −₹100); totals updated to Payment Out ₹100, Net Balance -₹100. The change is syncing to the server.",
+    "startPath": "/sheet/0",
+    "endPath": "/sheet/0",
+    "endAnchors": [
+      {
+        "text": "Milk"
+      },
+      {
+        "text": "−₹100"
+      },
+      {
+        "role": "button",
+        "name": "Edit Milk"
+      },
+      {
+        "role": "button",
+        "name": "Delete Milk"
+      },
+      {
+        "text": "₹100"
+      },
+      {
+        "text": "-₹100"
+      },
+      {
+        "role": "listitem",
+        "name": "Milk ചെലവ് / Money Out −₹100 Edit Milk Delete Milk"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Vegetables"
+      },
+      {
+        "text": "−₹250"
+      },
+      {
+        "role": "button",
+        "name": "Edit Vegetables"
+      },
+      {
+        "role": "button",
+        "name": "Delete Vegetables"
+      },
+      {
+        "text": "₹250"
+      },
+      {
+        "text": "-₹250"
+      },
+      {
+        "role": "listitem",
+        "name": "Vegetables ചെലവ് / Money Out −₹250 Edit Vegetables Delete Vegetables"
+      }
+    ],
+    "endWaitMs": 11197,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

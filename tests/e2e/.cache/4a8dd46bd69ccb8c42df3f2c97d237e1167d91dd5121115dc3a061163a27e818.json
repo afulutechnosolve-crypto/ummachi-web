@@ -1,14 +1,14 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-01T01:50:45.308Z",
+  "createdAt": "2026-12-01T02:42:50.721Z",
   "payload": {
     "actions": [
       {
         "name": "tap",
-        "summary": "tap link \"Grocery 1 ഡിസംബർ 2026 വരവ് / IN ₹0 ചെലവ…\" in \"Grocery\"",
+        "summary": "tap link \"Grocery 1 ഡിസംബർ 2026 വരവ് / IN ₹500 ചെ…\" in \"Grocery\"",
         "target": {
           "role": "link",
-          "name": "Grocery 1 ഡിസംബർ 2026 വരവ് / IN ₹0 ചെലവ് / OUT ₹200 ബാക്കി / BALANCE -₹200",
+          "name": "Grocery 1 ഡിസംബർ 2026 വരവ് / IN ₹500 ചെലവ് / OUT ₹120 ബാക്കി / BALANCE ₹380",
           "within": "Grocery"
         }
       }
@@ -29,7 +29,7 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Opened the Grocery sheet from the home list; it shows the Grocery sheet at /sheet/0 with the Add Entry form (Item, Type, Amount) and the existing \"Vegetables\" entry. The Add button is currently disabled with the form empty.",
+    "summary": "Tapped the Grocery sheet on the home page; the Grocery sheet page (/sheet/0) opened showing the Add Entry form (empty Item and Amount fields, Money Out selected, Add button disabled) and the entries list with Cash Received +₹500 and Vegetables −₹120, balance ₹380.",
     "startPath": "/",
     "endPath": "/sheet/0",
     "endAnchors": [
@@ -90,7 +90,7 @@
         "text": "New Sheet"
       }
     ],
-    "endWaitMs": 10829,
+    "endWaitMs": 10895,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

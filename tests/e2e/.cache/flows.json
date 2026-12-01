@@ -1,11 +1,33 @@
 {
   "version": 1,
   "flows": {
+    "app-loads-with-icon": {
+      "flowId": "app-loads-with-icon",
+      "specDigest": "824da1388ba7221a181dc006bd9920984cfed9beddf1d4986ee8cda6b0db8e47",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T02:44:58.487Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "ec6647d827c76334bf3887d40ccc67b52966dc52e0c09a32d98b9395ea34cf31.json"
+      ],
+      "ranAfter": [
+        "create-sheet-and-add-entries",
+        "invalid-entry-blocked"
+      ],
+      "ranWith": [
+        "create-sheet-and-add-entries",
+        "invalid-entry-blocked"
+      ],
+      "passedTree": "e50552275e956c38b4ad1ff7018fe3eafb467903",
+      "visitedPaths": [
+        "/"
+      ]
+    },
     "create-sheet-and-add-entries": {
       "flowId": "create-sheet-and-add-entries",
       "specDigest": "7e83242d4c7dff507fe927cfc1c59df20940c976ae75ed848a6b1dd524bcdda3",
       "status": "recorded",
-      "recordedAt": "2026-12-01T01:53:46.163Z",
+      "recordedAt": "2026-12-01T02:44:58.474Z",
       "recordedBy": "deepseek-v4.1-flash",
       "entries": [
         "6911cbe3b95aa00a6015d6cae38ebfde5367eba44c1324bb5eda4df7f300830b.json",
@@ -18,19 +40,66 @@
         6
       ],
       "ranAfter": [],
-      "ranWith": []
+      "ranWith": [],
+      "passedTree": "e50552275e956c38b4ad1ff7018fe3eafb467903",
+      "visitedPaths": [
+        "/",
+        "/sheet/-1796093193126001",
+        "/sheet/0"
+      ]
+    },
+    "create-sheet-and-entry": {
+      "flowId": "create-sheet-and-entry",
+      "specDigest": "859368e4966061ce246676969fed8ea4798b1b57e122decffa313e9e110dbee6",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T02:44:58.488Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "4192c927b430fe7948464f433d5406c9193bb0c6dd20406af42229d1c4c22675.json",
+        "ff83230f577344490a5c364b725c07ddb462fbb84b03849c63b9c7f17e74537d.json",
+        "21ad4f6abc1edde605a8130a8179579d08277c9b1c12a1af14b17d3c328063de.json",
+        "7f8396e0cce968ab3285dfe1af272619a794abddb5d1430fffa40ba1456b1b69.json"
+      ],
+      "noChangeSteps": [
+        5
+      ],
+      "ranAfter": [],
+      "ranWith": [],
+      "passedTree": "e50552275e956c38b4ad1ff7018fe3eafb467903",
+      "visitedPaths": [
+        "/",
+        "/sheet/-1796093242356001",
+        "/sheet/0"
+      ]
     },
     "edit-and-delete-entry": {
       "flowId": "edit-and-delete-entry",
-      "specDigest": "64c07a81d7a0685fb0368a753b2e9b215c64f49c5dab7a05bfeeb4dad09d3d5c",
+      "specDigest": "2570e34a188e10d91e7515c96481b1395e6c4b13c4190a9b48d719c3b4757fc1",
       "status": "recorded",
-      "recordedAt": "2026-12-01T01:53:46.163Z",
+      "recordedAt": "2026-12-01T02:48:09.603Z",
       "recordedBy": "deepseek-v4.1-flash",
       "entries": [
-        "f7dc8ed39a60e67190ff8f50b5588cdcdbcbc26c83b4b81b0f2ba0c508a0a558.json",
-        "60f39786dadc62b9812132386e481ef37a609db04358ccb3b858b66bb0ad2d7e.json",
-        "136e02d6de8c5dd3478404c3be425d3ed27ac212c4aed43db8a460edd3042317.json",
-        "03c25f0b271512eec4b5d86148fe65ba42d60a927f6ab558f090df3e4d54cbbf.json"
+        "1f0fd43d070e3b70f4e3e5ff9f61f13997396cc60e57b40440c1a9709598d1da.json",
+        "803052d0b2cc9abb22ec69468c350f9151f407efe339da80c1ad51243c6faaab.json",
+        "1253e714ff90c0d5d1bce388a34e5a0b5df1e84fb453a2e89dda404c1644f92e.json",
+        "d2ffba7268d23e30441e61adc52258d850abaec4d3044a1009c6ab450f2e8ec8.json"
+      ],
+      "ranAfter": [
+        "create-sheet-and-entry"
+      ],
+      "ranWith": [
+        "create-sheet-and-entry"
+      ]
+    },
+    "invalid-entry-blocked": {
+      "flowId": "invalid-entry-blocked",
+      "specDigest": "b82749d5ceabeb33393ab7270fa65c1e0e8365e811daa1f1f9e078d97318d869",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T02:48:09.602Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "8b20f7f677500f41d96d7b209c58347d911aafc6ac90c69fbe7d1461e3bf553d.json",
+        "4a8dd46bd69ccb8c42df3f2c97d237e1167d91dd5121115dc3a061163a27e818.json"
       ],
       "ranAfter": [
         "create-sheet-and-add-entries"
@@ -39,23 +108,51 @@
         "create-sheet-and-add-entries"
       ]
     },
-    "invalid-entry-blocked": {
-      "flowId": "invalid-entry-blocked",
-      "specDigest": "b82749d5ceabeb33393ab7270fa65c1e0e8365e811daa1f1f9e078d97318d869",
+    "offline-indicator": {
+      "flowId": "offline-indicator",
+      "specDigest": "c79b4c89a0d6bf70eef00bbd7579cfa94f6a56a2cae252e5e2cef9cca8cf35ed",
       "status": "recorded",
-      "recordedAt": "2026-12-01T01:53:46.169Z",
+      "recordedAt": "2026-12-01T02:44:58.490Z",
       "recordedBy": "deepseek-v4.1-flash",
       "entries": [
-        "8b20f7f677500f41d96d7b209c58347d911aafc6ac90c69fbe7d1461e3bf553d.json",
-        "4a8dd46bd69ccb8c42df3f2c97d237e1167d91dd5121115dc3a061163a27e818.json"
+        "71ed7da1a2c3ef86082562d03b6e742d05e8604d0b6cc920daa28648d158c838.json",
+        "f7a15ce5dd3eb04d14a325680c10cdcb79a07550cee4b4cceb1287a2f8b40e93.json"
       ],
       "ranAfter": [
-        "create-sheet-and-add-entries",
+        "create-sheet-and-entry",
         "edit-and-delete-entry"
       ],
       "ranWith": [
-        "create-sheet-and-add-entries",
+        "create-sheet-and-entry",
         "edit-and-delete-entry"
+      ],
+      "passedTree": "e50552275e956c38b4ad1ff7018fe3eafb467903",
+      "visitedPaths": [
+        "/"
+      ]
+    },
+    "second-user-isolation": {
+      "flowId": "second-user-isolation",
+      "specDigest": "c3f9544aefe000eb5a8af2b3669bc85e523ec5d5da133b2f7aa40850bcea741f",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T02:44:58.490Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "f30542d8bb17742e86ab12e07c4fe9f1d2819885090c336147ce2721a106ab2f.json"
+      ],
+      "ranAfter": [
+        "create-sheet-and-entry",
+        "edit-and-delete-entry",
+        "offline-indicator"
+      ],
+      "ranWith": [
+        "create-sheet-and-entry",
+        "edit-and-delete-entry",
+        "offline-indicator"
+      ],
+      "passedTree": "e50552275e956c38b4ad1ff7018fe3eafb467903",
+      "visitedPaths": [
+        "/"
       ]
     }
   }

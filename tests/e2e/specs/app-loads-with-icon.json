@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "app-loads-with-icon",
+    "kind": "interactive",
+    "goal": "The app opens on its default route without a blank screen and shows its own name",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "ഉമ്മച്ചി"
+      }
+    ]
+  }
+}

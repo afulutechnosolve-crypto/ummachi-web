@@ -4,19 +4,8 @@
     "id": "invalid-entry-blocked",
     "kind": "interactive",
     "goal": "An entry with no description or a zero amount is refused with a bilingual message",
-    "requirementIndexes": [
-      15,
-      16,
-      17,
-      18,
-      19,
-      20,
-      21,
-      22
-    ],
-    "acceptanceCriteriaIndexes": [
-      6
-    ],
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
     "steps": [
       "Sign in",
       "Open the Grocery sheet",

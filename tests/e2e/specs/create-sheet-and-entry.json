@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "create-sheet-and-entry",
+    "kind": "interactive",
+    "goal": "Create a daily sheet, add an entry and see the totals update",
+    "requirementIndexes": [
+      0,
+      1,
+      2,
+      3,
+      7,
+      8,
+      9,
+      10
+    ],
+    "acceptanceCriteriaIndexes": [
+      0,
+      1,
+      2,
+      7,
+      8
+    ],
+    "steps": [
+      "Sign in",
+      "Press പുതിയ ഷീറ്റ്",
+      "Create a sheet named Offline Test and press the create button",
+      "Add an entry described as Vegetables with amount 250 as money out",
+      "Reload the page",
+      "Open the sheet named Offline Test"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "ഉമ്മച്ചി"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "പേര്"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Offline Test"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Vegetables"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "₹250"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "ഉമ്മച്ചി"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Vegetables"
+      }
+    ]
+  }
+}

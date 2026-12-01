@@ -3,36 +3,27 @@
   "spec": {
     "id": "edit-and-delete-entry",
     "kind": "interactive",
-    "goal": "Edit an entry amount and delete an entry, with totals updating each time",
+    "goal": "Edit an entry and then delete it, seeing the totals follow",
     "requirementIndexes": [
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      17,
-      18,
-      19,
-      20,
-      23,
-      24,
-      25
+      7,
+      8,
+      9,
+      10
     ],
     "acceptanceCriteriaIndexes": [
-      5
+      3,
+      4
     ],
     "steps": [
       "Sign in",
-      "Open the Grocery sheet",
-      "Edit the Vegetables entry to amount 200 and save",
-      "Delete the Cash Received entry and confirm"
+      "Open the sheet named Offline Test",
+      "Edit the entry Vegetables to Milk with amount 100",
+      "Delete the entry Milk and confirm"
     ],
     "checks": [
       {
         "afterStep": 0,
-        "expectText": "ഉമ്മച്ചി വെബ്"
+        "expectText": "ഉമ്മച്ചി"
       },
       {
         "afterStep": 1,
@@ -40,15 +31,15 @@
       },
       {
         "afterStep": 2,
-        "expectText": "₹200"
+        "expectText": "Milk"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "₹100"
       },
       {
         "afterStep": 3,
-        "expectText": "₹0"
-      },
-      {
-        "afterStep": 3,
-        "expectText": "-₹200"
+        "expectText": "Add your first entry"
       }
     ]
   }

@@ -1,4 +1,4 @@
-// Generated from tests/e2e/specs/edit-and-delete-entry.json (spec 64c07a81d7a0685f). Edit the spec, not this file.
+// Generated from tests/e2e/specs/edit-and-delete-entry.json (spec 2570e34a188e10d9). Edit the spec, not this file.
 import { test } from "@e2e-dev/web";
 import type { Locator, Screen } from "e2e";
 import { expect } from "e2e";
@@ -88,17 +88,17 @@ test("edit-and-delete-entry", async ({ app, agent, screen, browser }) => {
 
   if (!skippedSteps.includes(0)) {
     await waitForSignInControl(browser);
-    await agent.act("Sign in\nDo not do the next step yet: Open the Grocery sheet");
+    await agent.act("Sign in\nDo not do the next step yet: Open the sheet named Offline Test");
   }
-  await flow.check(0, async () => { await expect(await shownText(screen, "ഉമ്മച്ചി വെബ്")).toBeVisible({ timeout: 15000 }); }, async () => (await shownText(screen, "ഉമ്മച്ചി വെബ്")).isVisible());
+  await flow.check(0, async () => { await expect(await shownText(screen, "ഉമ്മച്ചി")).toBeVisible({ timeout: 15000 }); }, async () => (await shownText(screen, "ഉമ്മച്ചി")).isVisible());
 
-  if (!skippedSteps.includes(1)) await agent.act("Open the Grocery sheet\nDo not do the next step yet: Edit the Vegetables entry to amount 200 and save", { maxModelCalls: 20 });
+  if (!skippedSteps.includes(1)) await agent.act("Open the sheet named Offline Test\nDo not do the next step yet: Edit the entry Vegetables to Milk with amount 100", { maxModelCalls: 20 });
   await flow.check(1, async () => { await expect(await shownText(screen, "Vegetables")).toBeVisible(); }, async () => (await shownText(screen, "Vegetables")).isVisible());
 
-  if (!skippedSteps.includes(2)) await agent.act("Edit the Vegetables entry to amount 200 and save\nDo not do the next step yet: Delete the Cash Received entry and confirm", { maxModelCalls: 20 });
-  await flow.check(2, async () => { await expect(screen.getByText(new RegExp("(?<![\\d.,+\\-−])₹200(?:[.,]0{1,2})?(?![.,]?\\d)"), { visible: true }).first()).toBeVisible(); }, async () => screen.getByText(new RegExp("(?<![\\d.,+\\-−])₹200(?:[.,]0{1,2})?(?![.,]?\\d)"), { visible: true }).first().isVisible());
+  if (!skippedSteps.includes(2)) await agent.act("Edit the entry Vegetables to Milk with amount 100\nDo not do the next step yet: Delete the entry Milk and confirm", { maxModelCalls: 20 });
+  await flow.check(2, async () => { await expect(await shownText(screen, "Milk", true)).toBeVisible(); }, async () => (await shownText(screen, "Milk", true)).isVisible());
+  await flow.check(3, async () => { await expect(screen.getByText(new RegExp("(?<![\\d.,+\\-−])₹100(?:[.,]0{1,2})?(?![.,]?\\d)"), { visible: true }).first()).toBeVisible(); }, async () => screen.getByText(new RegExp("(?<![\\d.,+\\-−])₹100(?:[.,]0{1,2})?(?![.,]?\\d)"), { visible: true }).first().isVisible());
 
-  if (!skippedSteps.includes(3)) await agent.act("Delete the Cash Received entry and confirm", { maxModelCalls: 20 });
-  await flow.check(3, async () => { await expect(screen.getByText(new RegExp("(?<![\\d.,+\\-−])₹0(?:[.,]0{1,2})?(?![.,]?\\d)"), { visible: true }).first()).toBeVisible(); }, async () => screen.getByText(new RegExp("(?<![\\d.,+\\-−])₹0(?:[.,]0{1,2})?(?![.,]?\\d)"), { visible: true }).first().isVisible());
-  await flow.check(4, async () => { await expect(screen.getByText(new RegExp("(?<![\\d.,+\\-−])-₹200(?:[.,]0{1,2})?(?![.,]?\\d)"), { visible: true }).first()).toBeVisible(); }, async () => screen.getByText(new RegExp("(?<![\\d.,+\\-−])-₹200(?:[.,]0{1,2})?(?![.,]?\\d)"), { visible: true }).first().isVisible());
+  if (!skippedSteps.includes(3)) await agent.act("Delete the entry Milk and confirm", { maxModelCalls: 20 });
+  await flow.check(4, async () => { await expect(await shownText(screen, "Add your first entry")).toBeVisible(); }, async () => (await shownText(screen, "Add your first entry")).isVisible());
 });

@@ -1,63 +1,119 @@
 import { createActor } from "@/backend";
-import { useActor } from "@caffeineai/core-infrastructure";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  createSheetLocal,
+  deleteSheetLocal,
+  getSheets,
+  getSyncState,
+  subscribe,
+  syncNow,
+  updateSheetLocal,
+} from "@/lib/syncQueue";
+import { useActor, useInternetIdentity } from "@caffeineai/core-infrastructure";
+import { useCallback, useSyncExternalStore } from "react";
 
-const SHEETS_KEY = ["sheets"] as const;
+const EMPTY_SHEETS: never[] = [];
+const EMPTY_SYNC = {
+  status: "idle" as const,
+  pendingCount: 0,
+  lastSyncedAt: null,
+};
 
+/** The signed-in principal, or undefined while signed out. */
+export function usePrincipal(): string | undefined {
+  const { identity } = useInternetIdentity();
+  if (!identity) return undefined;
+  const principal = identity.getPrincipal();
+  return principal.isAnonymous() ? undefined : principal.toText();
+}
+
+/** Live view of the local snapshot for the signed-in user. */
 export function useSheets() {
-  const { actor, isFetching } = useActor(createActor);
-  return useQuery({
-    queryKey: SHEETS_KEY,
-    queryFn: async () => {
-      if (!actor) return [];
-      const sheets = await actor.listSheets();
-      return [...sheets].sort((a, b) => {
-        if (a.date !== b.date) return a.date < b.date ? 1 : -1;
-        return a.createdAt < b.createdAt ? 1 : -1;
-      });
-    },
-    enabled: !!actor && !isFetching,
-  });
+  const principal = usePrincipal();
+
+  const data = useSyncExternalStore(
+    useCallback(
+      (listener: () => void) =>
+        principal ? subscribe(principal, listener) : () => undefined,
+      [principal],
+    ),
+    () => (principal ? getSheets(principal) : EMPTY_SHEETS),
+    () => EMPTY_SHEETS,
+  );
+
+  return {
+    data,
+    isLoading: false,
+    isError: false,
+    refetch: () => undefined,
+  };
 }
 
 export function useCreateSheet() {
-  const { actor } = useActor(createActor);
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: async (input: { name: string; date: string }) => {
-      if (!actor) throw new Error("Backend is not ready");
-      return actor.createSheet(input.name, input.date);
+  const principal = usePrincipal();
+  return {
+    isPending: false,
+    isError: false,
+    mutate: (
+      input: { name: string; date: string },
+      options?: {
+        onSuccess?: (sheet: ReturnType<typeof createSheetLocal>) => void;
+      },
+    ) => {
+      if (!principal) return;
+      const sheet = createSheetLocal(principal, input);
+      options?.onSuccess?.(sheet);
     },
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: SHEETS_KEY });
-    },
-  });
+  };
 }
 
 export function useUpdateSheet() {
-  const { actor } = useActor(createActor);
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: async (input: { id: bigint; name: string; date: string }) => {
-      if (!actor) throw new Error("Backend is not ready");
-      return actor.updateSheet(input.id, input.name, input.date);
+  const principal = usePrincipal();
+  return {
+    isPending: false,
+    isError: false,
+    mutate: (
+      input: { id: bigint; name: string; date: string },
+      options?: { onSuccess?: () => void },
+    ) => {
+      if (!principal) return;
+      updateSheetLocal(principal, input);
+      options?.onSuccess?.();
     },
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: SHEETS_KEY });
-    },
-  });
+  };
 }
 
 export function useDeleteSheet() {
+  const principal = usePrincipal();
+  return {
+    isPending: false,
+    isError: false,
+    mutate: (id: bigint, options?: { onSuccess?: () => void }) => {
+      if (!principal) return;
+      deleteSheetLocal(principal, id);
+      options?.onSuccess?.();
+    },
+  };
+}
+
+/** Pending-change count and sync status for the signed-in user. */
+export function useSyncState() {
+  const principal = usePrincipal();
+  return useSyncExternalStore(
+    useCallback(
+      (listener: () => void) =>
+        principal ? subscribe(principal, listener) : () => undefined,
+      [principal],
+    ),
+    () => (principal ? getSyncState(principal) : EMPTY_SYNC),
+    () => EMPTY_SYNC,
+  );
+}
+
+/** Push any queued changes to the backend now. */
+export function useSyncNow() {
+  const principal = usePrincipal();
   const { actor } = useActor(createActor);
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: async (id: bigint) => {
-      if (!actor) throw new Error("Backend is not ready");
-      return actor.deleteSheet(id);
-    },
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: SHEETS_KEY });
-    },
-  });
+  return useCallback(() => {
+    if (principal) void syncNow(principal, actor);
+  }, [principal, actor]);
 }

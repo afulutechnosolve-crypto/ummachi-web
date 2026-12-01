@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T02:43:55.860Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"Offline Test\" into textbox \"ഷീറ്റിന്റെ പേര് Sheet Name\" in \"പുതിയ ഷീറ്റ്\"",
+        "target": {
+          "role": "textbox",
+          "name": "ഷീറ്റിന്റെ പേര് Sheet Name",
+          "placeholder": "വീട്ടുചെലവുകൾ",
+          "within": "പുതിയ ഷീറ്റ്"
+        },
+        "value": "Offline Test"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"തുടങ്ങുക Start\" in \"പുതിയ ഷീറ്റ്\"",
+        "target": {
+          "role": "button",
+          "name": "തുടങ്ങുക Start",
+          "text": "തുടങ്ങുക",
+          "within": "പുതിയ ഷീറ്റ്"
+        }
+      },
+      {
+        "name": "tap",
+        "summary": "tap link \"ഹോം / Home\" (1 of 2)",
+        "target": {
+          "role": "link",
+          "name": "ഹോം / Home",
+          "position": {
+            "index": 0,
+            "of": 2
+          }
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "create-sheet-and-entry.e2e.ts::create-sheet-and-entry",
+      "targetId": "web",
+      "instructionDigest": "ba8d862b0fca19479d1a56ccae309c6a921fd9e1ca59fb753d966aa08e9d36f1",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Typed \"Offline Test\" into the Sheet Name field and pressed Start. The sheet was created and now appears in \"എന്റെ ഷീറ്റുകൾ My Sheets\" as \"Offline Test 1 ഡിസംബർ 2026\" with ₹0 in/out/balance. (Opening it briefly showed \"This sheet could not be found\", but the home list shows it.)",
+    "startPath": "/",
+    "endPath": "/",
+    "endAnchors": [
+      {
+        "role": "heading",
+        "name": "ഉമ്മച്ചി വെബ്"
+      },
+      {
+        "text": "Ummachi Web"
+      },
+      {
+        "role": "button",
+        "name": "Sign out"
+      },
+      {
+        "role": "heading",
+        "name": "സ്വാഗതം, ഉമ്മച്ചി! 👋"
+      },
+      {
+        "text": "Welcome, Ummachi"
+      },
+      {
+        "role": "heading",
+        "name": "എന്റെ ഷീറ്റുകൾMy Sheets"
+      },
+      {
+        "role": "heading",
+        "name": "Offline Test"
+      },
+      {
+        "text": "വരവ് / IN"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "heading",
+        "name": "പുതിയ ഷീറ്റ്"
+      },
+      {
+        "text": "Sheet Name"
+      },
+      {
+        "role": "textbox",
+        "name": "ഷീറ്റിന്റെ പേര് Sheet Name",
+        "placeholder": "വീട്ടുചെലവുകൾ",
+        "value": "വീട്ടുചെലവുകൾ · 1 ഡിസംബർ"
+      },
+      {
+        "text": "Date"
+      },
+      {
+        "text": "Start"
+      },
+      {
+        "text": "Cancel"
+      },
+      {
+        "text": "Close"
+      },
+      {
+        "role": "dialog",
+        "name": "പുതിയ ഷീറ്റ്"
+      }
+    ],
+    "endWaitMs": 10883,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

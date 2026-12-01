@@ -18621,110 +18621,6 @@ function scopeFor(mutation) {
 	return mutation.options.scope?.id;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/mutationObserver.js
-var MutationObserver$1 = class extends Subscribable {
-	#client;
-	#currentResult = void 0;
-	#currentMutation;
-	#mutateOptions;
-	constructor(client, options) {
-		super();
-		this.#client = client;
-		this.setOptions(options);
-		this.bindMethods();
-		this.#updateResult();
-	}
-	bindMethods() {
-		this.mutate = this.mutate.bind(this);
-		this.reset = this.reset.bind(this);
-	}
-	setOptions(options) {
-		const prevOptions = this.options;
-		this.options = this.#client.defaultMutationOptions(options);
-		if (!shallowEqualObjects(this.options, prevOptions)) this.#client.getMutationCache().notify({
-			type: "observerOptionsUpdated",
-			mutation: this.#currentMutation,
-			observer: this
-		});
-		if (prevOptions?.mutationKey && this.options.mutationKey && hashKey(prevOptions.mutationKey) !== hashKey(this.options.mutationKey)) this.reset();
-		else if (this.#currentMutation?.state.status === "pending") this.#currentMutation.setOptions(this.options);
-	}
-	onUnsubscribe() {
-		if (!this.hasListeners()) this.#currentMutation?.removeObserver(this);
-	}
-	onMutationUpdate(action) {
-		this.#updateResult();
-		this.#notify(action);
-	}
-	getCurrentResult() {
-		return this.#currentResult;
-	}
-	reset() {
-		this.#currentMutation?.removeObserver(this);
-		this.#currentMutation = void 0;
-		this.#updateResult();
-		this.#notify();
-	}
-	mutate(variables, options) {
-		this.#mutateOptions = options;
-		this.#currentMutation?.removeObserver(this);
-		this.#currentMutation = this.#client.getMutationCache().build(this.#client, this.options);
-		this.#currentMutation.addObserver(this);
-		return this.#currentMutation.execute(variables);
-	}
-	#updateResult() {
-		const state = this.#currentMutation?.state ?? getDefaultState();
-		this.#currentResult = {
-			...state,
-			isPending: state.status === "pending",
-			isSuccess: state.status === "success",
-			isError: state.status === "error",
-			isIdle: state.status === "idle",
-			mutate: this.mutate,
-			reset: this.reset
-		};
-	}
-	#notify(action) {
-		notifyManager.batch(() => {
-			if (this.#mutateOptions && this.hasListeners()) {
-				const variables = this.#currentResult.variables;
-				const onMutateResult = this.#currentResult.context;
-				const context = {
-					client: this.#client,
-					meta: this.options.meta,
-					mutationKey: this.options.mutationKey
-				};
-				if (action?.type === "success") {
-					try {
-						this.#mutateOptions.onSuccess?.(action.data, variables, onMutateResult, context);
-					} catch (e) {
-						Promise.reject(e);
-					}
-					try {
-						this.#mutateOptions.onSettled?.(action.data, null, variables, onMutateResult, context);
-					} catch (e) {
-						Promise.reject(e);
-					}
-				} else if (action?.type === "error") {
-					try {
-						this.#mutateOptions.onError?.(action.error, variables, onMutateResult, context);
-					} catch (e) {
-						Promise.reject(e);
-					}
-					try {
-						this.#mutateOptions.onSettled?.(void 0, action.error, variables, onMutateResult, context);
-					} catch (e) {
-						Promise.reject(e);
-					}
-				}
-			}
-			this.listeners.forEach((listener) => {
-				listener(this.#currentResult);
-			});
-		});
-	}
-};
-//#endregion
 //#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/queryCache.js
 var QueryCache = class extends Subscribable {
 	constructor(config = {}) {
@@ -19594,25 +19490,6 @@ function useBaseQuery(options, Observer, queryClient) {
 //#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-query@5.95.2_react@19.1.5/node_modules/@tanstack/react-query/build/modern/useQuery.js
 function useQuery(options, queryClient) {
 	return useBaseQuery(options, QueryObserver, queryClient);
-}
-//#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-query@5.95.2_react@19.1.5/node_modules/@tanstack/react-query/build/modern/useMutation.js
-function useMutation(options, queryClient) {
-	const client = useQueryClient(queryClient);
-	const [observer] = import_react.useState(() => new MutationObserver$1(client, options));
-	import_react.useEffect(() => {
-		observer.setOptions(options);
-	}, [observer, options]);
-	const result = import_react.useSyncExternalStore(import_react.useCallback((onStoreChange) => observer.subscribe(notifyManager.batchCalls(onStoreChange)), [observer]), () => observer.getCurrentResult(), () => observer.getCurrentResult());
-	const mutate = import_react.useCallback((variables, mutateOptions) => {
-		observer.mutate(variables, mutateOptions).catch(noop);
-	}, [observer]);
-	if (result.error && shouldThrowError(observer.options.throwOnError, [result.error])) throw result.error;
-	return {
-		...result,
-		mutate,
-		mutateAsync: result.mutate
-	};
 }
 //#endregion
 //#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/app-delegation-source.js
@@ -33059,7 +32936,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 	};
 }));
 //#endregion
-//#region src/components/InternetIdentity.tsx
+//#region src/lib/offlineStore.ts
 var import_client = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function checkDCE() {
 		if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined" || typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== "function") return;
@@ -33072,6 +32949,92 @@ var import_client = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((exp
 	checkDCE();
 	module.exports = require_react_dom_client_production();
 })))(), 1);
+/**
+* Per-principal local mirror of the ledger. Every key is namespaced by the
+* signed-in principal so one user's cached records are never readable by
+* another user on the same device.
+*/
+var PREFIX = "ummachi.offline.v1";
+function key(principal, suffix) {
+	return `${PREFIX}:${principal}:${suffix}`;
+}
+function readJson(storageKey) {
+	try {
+		const raw = localStorage.getItem(storageKey);
+		return raw ? JSON.parse(raw) : null;
+	} catch {
+		return null;
+	}
+}
+function writeJson(storageKey, value) {
+	try {
+		localStorage.setItem(storageKey, JSON.stringify(value));
+	} catch {}
+}
+/** JSON reviver that restores bigint fields serialized as strings. */
+function reviveSheet(raw) {
+	return {
+		id: BigInt(raw.id),
+		name: raw.name,
+		date: raw.date,
+		totalIn: BigInt(raw.totalIn),
+		totalOut: BigInt(raw.totalOut),
+		balance: BigInt(raw.balance),
+		createdAt: BigInt(raw.createdAt)
+	};
+}
+function reviveEntry(raw) {
+	return {
+		id: BigInt(raw.id),
+		sheetId: BigInt(raw.sheetId),
+		description: raw.description,
+		transactionType: raw.transactionType,
+		amount: BigInt(raw.amount),
+		createdAt: BigInt(raw.createdAt)
+	};
+}
+function loadSnapshot(principal) {
+	const raw = readJson(key(principal, "snapshot"));
+	if (!raw) return null;
+	const entriesBySheet = {};
+	for (const [sheetId, list] of Object.entries(raw.entriesBySheet ?? {})) entriesBySheet[sheetId] = list.map(reviveEntry);
+	return {
+		sheets: (raw.sheets ?? []).map(reviveSheet),
+		entriesBySheet,
+		pending: raw.pending ?? [],
+		updatedAt: raw.updatedAt ?? 0
+	};
+}
+function saveSnapshot(principal, snapshot) {
+	writeJson(key(principal, "snapshot"), snapshot);
+}
+function savePending(principal, pending) {
+	writeJson(key(principal, "pending"), pending);
+}
+/** Remember the last principal so the app can open offline without a network sign-in. */
+function rememberPrincipal(principal) {
+	writeJson(key("__meta", "lastPrincipal"), principal);
+}
+function clearPrincipal() {
+	try {
+		localStorage.removeItem(key("__meta", "lastPrincipal"));
+	} catch {}
+}
+/** Recompute a sheet's totals from its entries so offline edits show immediately. */
+function withTotals(sheet, entries) {
+	let totalIn = 0n;
+	let totalOut = 0n;
+	for (const entry of entries) if (entry.transactionType === "moneyIn") totalIn += entry.amount;
+	else totalOut += entry.amount;
+	return {
+		...sheet,
+		totalIn,
+		totalOut,
+		balance: totalIn - totalOut
+	};
+}
+//#endregion
+//#region src/components/InternetIdentity.tsx
 function SignInButton({ className }) {
 	const { identity, login, clear, isInitializing, isLoggingIn, isLoginError } = useInternetIdentity();
 	const queryClient = useQueryClient();
@@ -33088,6 +33051,7 @@ function SignInButton({ className }) {
 			if (authenticated) {
 				queryClient.cancelQueries();
 				queryClient.clear();
+				clearPrincipal();
 				clear();
 			} else login();
 		},
@@ -33114,6 +33078,9 @@ function PrivateQueryBoundary({ children }) {
 function RequireSignIn({ children, fallback }) {
 	const { identity, isInitializing, isLoggingIn } = useInternetIdentity();
 	const principal = identity && !identity.getPrincipal().isAnonymous() ? identity.getPrincipal().toText() : void 0;
+	(0, import_react.useEffect)(() => {
+		if (principal) rememberPrincipal(principal);
+	}, [principal]);
 	if (isInitializing || isLoggingIn) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("output", {
 		"data-ocid": "auth.loading_state",
 		children: "Loading your session…"
@@ -33144,14 +33111,1411 @@ function AuthenticatedApp({ children, title = "Sign in to continue", description
 	});
 }
 //#endregion
+//#region src/hooks/useOnlineStatus.ts
+/** Tracks the browser's connectivity so the UI can speak plainly about it. */
+function useOnlineStatus() {
+	const [online, setOnline] = (0, import_react.useState)(() => typeof navigator === "undefined" ? true : navigator.onLine);
+	(0, import_react.useEffect)(() => {
+		const goOnline = () => setOnline(true);
+		const goOffline = () => setOnline(false);
+		window.addEventListener("online", goOnline);
+		window.addEventListener("offline", goOffline);
+		return () => {
+			window.removeEventListener("online", goOnline);
+			window.removeEventListener("offline", goOffline);
+		};
+	}, []);
+	return online;
+}
+var Result__1 = Variant({
+	"ok": Null,
+	"err": Variant({
+		"FrontendOriginsNotConfigured": Null,
+		"MixedSsoSources": Record({
+			"otherKeys": Vec(Text),
+			"ssoKeys": Vec(Text)
+		}),
+		"Stale": Record({ "ageNs": Nat }),
+		"MalformedCandid": Null,
+		"AmbiguousAttribute": Record({
+			"field": Text,
+			"sources": Vec(Text)
+		}),
+		"NoAttributes": Null,
+		"UnknownNonce": Null,
+		"UntrustedSsoSource": Record({ "domain": Text }),
+		"MissingField": Text,
+		"FrontendOriginMismatch": Record({
+			"got": Text,
+			"expected": Vec(Text)
+		})
+	})
+});
+var SheetId = Nat;
+var TransactionType$1 = Variant({
+	"moneyIn": Null,
+	"moneyOut": Null
+});
+var EntryId = Nat;
+var Timestamp = Int;
+var Entry = Record({
+	"id": EntryId,
+	"transactionType": TransactionType$1,
+	"createdAt": Timestamp,
+	"description": Text,
+	"sheetId": SheetId,
+	"amount": Nat
+});
+var UserRole = Variant({
+	"admin": Null,
+	"user": Null,
+	"guest": Null
+});
+var SheetSummary = Record({
+	"id": SheetId,
+	"balance": Int,
+	"date": Text,
+	"totalIn": Nat,
+	"name": Text,
+	"createdAt": Timestamp,
+	"totalOut": Nat
+});
+var Result = Record({
+	"hasMore": Bool,
+	"rows": Vec(Vec(Record({
+		"value": Variant({
+			"int": Int,
+			"nat": Nat,
+			"float": Float64,
+			"bool": Bool,
+			"null": Null,
+			"text": Text
+		}),
+		"name": Text
+	})))
+});
+Service({
+	"_initialize_access_control": Func([], [], []),
+	"_internet_identity_sign_in_finish": Func([], [Result__1], []),
+	"_internet_identity_sign_in_start": Func([], [Vec(Nat8)], []),
+	"addEntry": Func([
+		SheetId,
+		Text,
+		TransactionType$1,
+		Nat
+	], [Opt(Entry)], []),
+	"assignCallerUserRole": Func([Principal, UserRole], [], []),
+	"createSheet": Func([Text, Text], [SheetSummary], []),
+	"deleteEntry": Func([EntryId], [Bool], []),
+	"deleteSheet": Func([SheetId], [Bool], []),
+	"execute": Func([Text], [Result], ["query"]),
+	"getApiDoc": Func([], [Text], ["query"]),
+	"getCallerUserRole": Func([], [UserRole], ["query"]),
+	"isCallerAdmin": Func([], [Bool], ["query"]),
+	"listEntries": Func([SheetId], [Vec(Entry)], ["query"]),
+	"listSheets": Func([], [Vec(SheetSummary)], ["query"]),
+	"schema": Func([], [Text], ["query"]),
+	"updateEntry": Func([
+		EntryId,
+		Text,
+		TransactionType$1,
+		Nat
+	], [Opt(Entry)], []),
+	"updateSheet": Func([
+		SheetId,
+		Text,
+		Text
+	], [Opt(SheetSummary)], [])
+});
+var idlFactory = ({ IDL }) => {
+	const Error = IDL.Variant({
+		"FrontendOriginsNotConfigured": IDL.Null,
+		"MixedSsoSources": IDL.Record({
+			"otherKeys": IDL.Vec(IDL.Text),
+			"ssoKeys": IDL.Vec(IDL.Text)
+		}),
+		"Stale": IDL.Record({ "ageNs": IDL.Nat }),
+		"MalformedCandid": IDL.Null,
+		"AmbiguousAttribute": IDL.Record({
+			"field": IDL.Text,
+			"sources": IDL.Vec(IDL.Text)
+		}),
+		"NoAttributes": IDL.Null,
+		"UnknownNonce": IDL.Null,
+		"UntrustedSsoSource": IDL.Record({ "domain": IDL.Text }),
+		"MissingField": IDL.Text,
+		"FrontendOriginMismatch": IDL.Record({
+			"got": IDL.Text,
+			"expected": IDL.Vec(IDL.Text)
+		})
+	});
+	const Result__1 = IDL.Variant({
+		"ok": IDL.Null,
+		"err": Error
+	});
+	const SheetId = IDL.Nat;
+	const TransactionType = IDL.Variant({
+		"moneyIn": IDL.Null,
+		"moneyOut": IDL.Null
+	});
+	const EntryId = IDL.Nat;
+	const Timestamp = IDL.Int;
+	const Entry = IDL.Record({
+		"id": EntryId,
+		"transactionType": TransactionType,
+		"createdAt": Timestamp,
+		"description": IDL.Text,
+		"sheetId": SheetId,
+		"amount": IDL.Nat
+	});
+	const UserRole = IDL.Variant({
+		"admin": IDL.Null,
+		"user": IDL.Null,
+		"guest": IDL.Null
+	});
+	const SheetSummary = IDL.Record({
+		"id": SheetId,
+		"balance": IDL.Int,
+		"date": IDL.Text,
+		"totalIn": IDL.Nat,
+		"name": IDL.Text,
+		"createdAt": Timestamp,
+		"totalOut": IDL.Nat
+	});
+	const Value = IDL.Variant({
+		"int": IDL.Int,
+		"nat": IDL.Nat,
+		"float": IDL.Float64,
+		"bool": IDL.Bool,
+		"null": IDL.Null,
+		"text": IDL.Text
+	});
+	const Cell = IDL.Record({
+		"value": Value,
+		"name": IDL.Text
+	});
+	const Result = IDL.Record({
+		"hasMore": IDL.Bool,
+		"rows": IDL.Vec(IDL.Vec(Cell))
+	});
+	return IDL.Service({
+		"_initialize_access_control": IDL.Func([], [], []),
+		"_internet_identity_sign_in_finish": IDL.Func([], [Result__1], []),
+		"_internet_identity_sign_in_start": IDL.Func([], [IDL.Vec(IDL.Nat8)], []),
+		"addEntry": IDL.Func([
+			SheetId,
+			IDL.Text,
+			TransactionType,
+			IDL.Nat
+		], [IDL.Opt(Entry)], []),
+		"assignCallerUserRole": IDL.Func([IDL.Principal, UserRole], [], []),
+		"createSheet": IDL.Func([IDL.Text, IDL.Text], [SheetSummary], []),
+		"deleteEntry": IDL.Func([EntryId], [IDL.Bool], []),
+		"deleteSheet": IDL.Func([SheetId], [IDL.Bool], []),
+		"execute": IDL.Func([IDL.Text], [Result], ["query"]),
+		"getApiDoc": IDL.Func([], [IDL.Text], ["query"]),
+		"getCallerUserRole": IDL.Func([], [UserRole], ["query"]),
+		"isCallerAdmin": IDL.Func([], [IDL.Bool], ["query"]),
+		"listEntries": IDL.Func([SheetId], [IDL.Vec(Entry)], ["query"]),
+		"listSheets": IDL.Func([], [IDL.Vec(SheetSummary)], ["query"]),
+		"schema": IDL.Func([], [IDL.Text], ["query"]),
+		"updateEntry": IDL.Func([
+			EntryId,
+			IDL.Text,
+			TransactionType,
+			IDL.Nat
+		], [IDL.Opt(Entry)], []),
+		"updateSheet": IDL.Func([
+			SheetId,
+			IDL.Text,
+			IDL.Text
+		], [IDL.Opt(SheetSummary)], [])
+	});
+};
+//#endregion
+//#region src/backend.ts
+var TransactionType = /* @__PURE__ */ function(TransactionType) {
+	TransactionType["moneyIn"] = "moneyIn";
+	TransactionType["moneyOut"] = "moneyOut";
+	return TransactionType;
+}({});
+var Backend = class {
+	actor;
+	_uploadFile;
+	_downloadFile;
+	processError;
+	constructor(actor, _uploadFile, _downloadFile, processError) {
+		this.actor = actor;
+		this._uploadFile = _uploadFile;
+		this._downloadFile = _downloadFile;
+		this.processError = processError;
+	}
+	async _initialize_access_control() {
+		if (this.processError) try {
+			return await this.actor._initialize_access_control();
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else return await this.actor._initialize_access_control();
+	}
+	async _internet_identity_sign_in_finish() {
+		if (this.processError) try {
+			const result = await this.actor._internet_identity_sign_in_finish();
+			return from_candid_Result__1_n1(this._uploadFile, this._downloadFile, result);
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else {
+			const result = await this.actor._internet_identity_sign_in_finish();
+			return from_candid_Result__1_n1(this._uploadFile, this._downloadFile, result);
+		}
+	}
+	async _internet_identity_sign_in_start() {
+		if (this.processError) try {
+			return await this.actor._internet_identity_sign_in_start();
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else return await this.actor._internet_identity_sign_in_start();
+	}
+	async addEntry(arg0, arg1, arg2, arg3) {
+		if (this.processError) try {
+			const result = await this.actor.addEntry(arg0, arg1, to_candid_TransactionType_n5(this._uploadFile, this._downloadFile, arg2), arg3);
+			return from_candid_opt_n6(this._uploadFile, this._downloadFile, result);
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else {
+			const result = await this.actor.addEntry(arg0, arg1, to_candid_TransactionType_n5(this._uploadFile, this._downloadFile, arg2), arg3);
+			return from_candid_opt_n6(this._uploadFile, this._downloadFile, result);
+		}
+	}
+	async assignCallerUserRole(arg0, arg1) {
+		if (this.processError) try {
+			return await this.actor.assignCallerUserRole(arg0, to_candid_UserRole_n10(this._uploadFile, this._downloadFile, arg1));
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else return await this.actor.assignCallerUserRole(arg0, to_candid_UserRole_n10(this._uploadFile, this._downloadFile, arg1));
+	}
+	async createSheet(arg0, arg1) {
+		if (this.processError) try {
+			return await this.actor.createSheet(arg0, arg1);
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else return await this.actor.createSheet(arg0, arg1);
+	}
+	async deleteEntry(arg0) {
+		if (this.processError) try {
+			return await this.actor.deleteEntry(arg0);
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else return await this.actor.deleteEntry(arg0);
+	}
+	async deleteSheet(arg0) {
+		if (this.processError) try {
+			return await this.actor.deleteSheet(arg0);
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else return await this.actor.deleteSheet(arg0);
+	}
+	async execute(arg0) {
+		if (this.processError) try {
+			const result = await this.actor.execute(arg0);
+			return from_candid_Result_n11(this._uploadFile, this._downloadFile, result);
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else {
+			const result = await this.actor.execute(arg0);
+			return from_candid_Result_n11(this._uploadFile, this._downloadFile, result);
+		}
+	}
+	async getApiDoc() {
+		if (this.processError) try {
+			return await this.actor.getApiDoc();
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else return await this.actor.getApiDoc();
+	}
+	async getCallerUserRole() {
+		if (this.processError) try {
+			const result = await this.actor.getCallerUserRole();
+			return from_candid_UserRole_n19(this._uploadFile, this._downloadFile, result);
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else {
+			const result = await this.actor.getCallerUserRole();
+			return from_candid_UserRole_n19(this._uploadFile, this._downloadFile, result);
+		}
+	}
+	async isCallerAdmin() {
+		if (this.processError) try {
+			return await this.actor.isCallerAdmin();
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else return await this.actor.isCallerAdmin();
+	}
+	async listEntries(arg0) {
+		if (this.processError) try {
+			const result = await this.actor.listEntries(arg0);
+			return from_candid_vec_n20(this._uploadFile, this._downloadFile, result);
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else {
+			const result = await this.actor.listEntries(arg0);
+			return from_candid_vec_n20(this._uploadFile, this._downloadFile, result);
+		}
+	}
+	async listSheets() {
+		if (this.processError) try {
+			return await this.actor.listSheets();
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else return await this.actor.listSheets();
+	}
+	async schema() {
+		if (this.processError) try {
+			return await this.actor.schema();
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else return await this.actor.schema();
+	}
+	async updateEntry(arg0, arg1, arg2, arg3) {
+		if (this.processError) try {
+			const result = await this.actor.updateEntry(arg0, arg1, to_candid_TransactionType_n5(this._uploadFile, this._downloadFile, arg2), arg3);
+			return from_candid_opt_n6(this._uploadFile, this._downloadFile, result);
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else {
+			const result = await this.actor.updateEntry(arg0, arg1, to_candid_TransactionType_n5(this._uploadFile, this._downloadFile, arg2), arg3);
+			return from_candid_opt_n6(this._uploadFile, this._downloadFile, result);
+		}
+	}
+	async updateSheet(arg0, arg1, arg2) {
+		if (this.processError) try {
+			const result = await this.actor.updateSheet(arg0, arg1, arg2);
+			return from_candid_opt_n21(this._uploadFile, this._downloadFile, result);
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else {
+			const result = await this.actor.updateSheet(arg0, arg1, arg2);
+			return from_candid_opt_n21(this._uploadFile, this._downloadFile, result);
+		}
+	}
+};
+function from_candid_Cell_n15(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n16(_uploadFile, _downloadFile, value);
+}
+function from_candid_Entry_n7(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n8(_uploadFile, _downloadFile, value);
+}
+function from_candid_Error_n3(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n4(_uploadFile, _downloadFile, value);
+}
+function from_candid_Result__1_n1(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n2(_uploadFile, _downloadFile, value);
+}
+function from_candid_Result_n11(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n12(_uploadFile, _downloadFile, value);
+}
+function from_candid_TransactionType_n9(_uploadFile, _downloadFile, value) {
+	return "moneyIn" in value ? "moneyIn" : "moneyOut" in value ? "moneyOut" : value;
+}
+function from_candid_UserRole_n19(_uploadFile, _downloadFile, value) {
+	return "admin" in value ? "admin" : "user" in value ? "user" : "guest" in value ? "guest" : value;
+}
+function from_candid_Value_n17(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n18(_uploadFile, _downloadFile, value);
+}
+function from_candid_opt_n21(_uploadFile, _downloadFile, value) {
+	return value.length === 0 ? null : value[0];
+}
+function from_candid_opt_n6(_uploadFile, _downloadFile, value) {
+	return value.length === 0 ? null : from_candid_Entry_n7(_uploadFile, _downloadFile, value[0]);
+}
+function from_candid_record_n12(_uploadFile, _downloadFile, value) {
+	return {
+		hasMore: value.hasMore,
+		rows: from_candid_vec_n13(_uploadFile, _downloadFile, value.rows)
+	};
+}
+function from_candid_record_n16(_uploadFile, _downloadFile, value) {
+	return {
+		value: from_candid_Value_n17(_uploadFile, _downloadFile, value.value),
+		name: value.name
+	};
+}
+function from_candid_record_n8(_uploadFile, _downloadFile, value) {
+	return {
+		id: value.id,
+		transactionType: from_candid_TransactionType_n9(_uploadFile, _downloadFile, value.transactionType),
+		createdAt: value.createdAt,
+		description: value.description,
+		sheetId: value.sheetId,
+		amount: value.amount
+	};
+}
+function from_candid_variant_n18(_uploadFile, _downloadFile, value) {
+	return "int" in value ? {
+		__kind__: "int",
+		int: value.int
+	} : "nat" in value ? {
+		__kind__: "nat",
+		nat: value.nat
+	} : "float" in value ? {
+		__kind__: "float",
+		float: value.float
+	} : "bool" in value ? {
+		__kind__: "bool",
+		bool: value.bool
+	} : "null" in value ? {
+		__kind__: "null",
+		null: value.null
+	} : "text" in value ? {
+		__kind__: "text",
+		text: value.text
+	} : value;
+}
+function from_candid_variant_n2(_uploadFile, _downloadFile, value) {
+	return "ok" in value ? {
+		__kind__: "ok",
+		ok: value.ok
+	} : "err" in value ? {
+		__kind__: "err",
+		err: from_candid_Error_n3(_uploadFile, _downloadFile, value.err)
+	} : value;
+}
+function from_candid_variant_n4(_uploadFile, _downloadFile, value) {
+	return "FrontendOriginsNotConfigured" in value ? {
+		__kind__: "FrontendOriginsNotConfigured",
+		FrontendOriginsNotConfigured: value.FrontendOriginsNotConfigured
+	} : "MixedSsoSources" in value ? {
+		__kind__: "MixedSsoSources",
+		MixedSsoSources: value.MixedSsoSources
+	} : "Stale" in value ? {
+		__kind__: "Stale",
+		Stale: value.Stale
+	} : "MalformedCandid" in value ? {
+		__kind__: "MalformedCandid",
+		MalformedCandid: value.MalformedCandid
+	} : "AmbiguousAttribute" in value ? {
+		__kind__: "AmbiguousAttribute",
+		AmbiguousAttribute: value.AmbiguousAttribute
+	} : "NoAttributes" in value ? {
+		__kind__: "NoAttributes",
+		NoAttributes: value.NoAttributes
+	} : "UnknownNonce" in value ? {
+		__kind__: "UnknownNonce",
+		UnknownNonce: value.UnknownNonce
+	} : "UntrustedSsoSource" in value ? {
+		__kind__: "UntrustedSsoSource",
+		UntrustedSsoSource: value.UntrustedSsoSource
+	} : "MissingField" in value ? {
+		__kind__: "MissingField",
+		MissingField: value.MissingField
+	} : "FrontendOriginMismatch" in value ? {
+		__kind__: "FrontendOriginMismatch",
+		FrontendOriginMismatch: value.FrontendOriginMismatch
+	} : value;
+}
+function from_candid_vec_n13(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_vec_n14(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n14(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_Cell_n15(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n20(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_Entry_n7(_uploadFile, _downloadFile, x));
+}
+function to_candid_TransactionType_n5(_uploadFile, _downloadFile, value) {
+	return value == "moneyIn" ? { moneyIn: null } : value == "moneyOut" ? { moneyOut: null } : value;
+}
+function to_candid_UserRole_n10(_uploadFile, _downloadFile, value) {
+	return value == "admin" ? { admin: null } : value == "user" ? { user: null } : value == "guest" ? { guest: null } : value;
+}
+function createActor(canisterId, _uploadFile, _downloadFile, options = {}) {
+	const agent = options.agent || HttpAgent.createSync({ ...options.agentOptions });
+	if (options.agent && options.agentOptions) console.warn("Detected both agent and agentOptions passed to createActor. Ignoring agentOptions and proceeding with the provided agent.");
+	return new Backend(Actor.createActor(idlFactory, {
+		agent,
+		canisterId,
+		...options.actorOptions
+	}), _uploadFile, _downloadFile, options.processError);
+}
+//#endregion
+//#region src/lib/syncQueue.ts
+var engines = /* @__PURE__ */ new Map();
+var tempCounter = 0;
+function nextTempId() {
+	tempCounter += 1;
+	return BigInt(-(Date.now() * 1e3 + tempCounter));
+}
+function isTempId(id) {
+	return id < 0n;
+}
+function emptySnapshot() {
+	return {
+		sheets: [],
+		entriesBySheet: {},
+		pending: [],
+		updatedAt: 0
+	};
+}
+function getEngine(principal) {
+	const existing = engines.get(principal);
+	if (existing) return existing;
+	const stored = loadSnapshot(principal);
+	const engine = {
+		principal,
+		snapshot: stored ?? emptySnapshot(),
+		status: "idle",
+		lastSyncedAt: stored?.updatedAt ?? null,
+		listeners: /* @__PURE__ */ new Set(),
+		running: false,
+		rerun: false,
+		version: 0,
+		sheetsView: null,
+		entriesView: /* @__PURE__ */ new Map(),
+		syncView: null
+	};
+	engines.set(principal, engine);
+	return engine;
+}
+function persist(engine) {
+	engine.snapshot.updatedAt = Date.now();
+	saveSnapshot(engine.principal, engine.snapshot);
+	savePending(engine.principal, engine.snapshot.pending);
+}
+function emit(engine) {
+	engine.syncView = null;
+	for (const listener of engine.listeners) listener();
+}
+function commit(engine) {
+	engine.version += 1;
+	persist(engine);
+	emit(engine);
+}
+function sortSheets(sheets) {
+	return [...sheets].sort((a, b) => {
+		if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+		return a.createdAt < b.createdAt ? 1 : -1;
+	});
+}
+function sortEntries(entries) {
+	return [...entries].sort((a, b) => a.createdAt < b.createdAt ? 1 : -1);
+}
+function recomputeSheet(engine, sheetId) {
+	const key = sheetId.toString();
+	const entries = engine.snapshot.entriesBySheet[key] ?? [];
+	engine.snapshot.sheets = engine.snapshot.sheets.map((sheet) => sheet.id === sheetId ? withTotals(sheet, entries) : sheet);
+}
+function getSheets(principal) {
+	const engine = getEngine(principal);
+	if (engine.sheetsView && engine.sheetsView.version === engine.version) return engine.sheetsView.value;
+	const value = sortSheets(engine.snapshot.sheets);
+	engine.sheetsView = {
+		version: engine.version,
+		value
+	};
+	return value;
+}
+function getEntries(principal, sheetId) {
+	const engine = getEngine(principal);
+	const key = sheetId.toString();
+	const cached = engine.entriesView.get(key);
+	if (cached && cached.version === engine.version) return cached.value;
+	const value = sortEntries(engine.snapshot.entriesBySheet[key] ?? []);
+	engine.entriesView.set(key, {
+		version: engine.version,
+		value
+	});
+	return value;
+}
+function getSyncState(principal) {
+	const engine = getEngine(principal);
+	if (engine.syncView) return engine.syncView;
+	const value = {
+		status: engine.status,
+		pendingCount: engine.snapshot.pending.length,
+		lastSyncedAt: engine.lastSyncedAt
+	};
+	engine.syncView = value;
+	return value;
+}
+function subscribe$1(principal, listener) {
+	const engine = getEngine(principal);
+	engine.listeners.add(listener);
+	return () => {
+		engine.listeners.delete(listener);
+	};
+}
+function createSheetLocal(principal, input) {
+	const engine = getEngine(principal);
+	const sheet = {
+		id: nextTempId(),
+		name: input.name,
+		date: input.date,
+		totalIn: 0n,
+		totalOut: 0n,
+		balance: 0n,
+		createdAt: BigInt(Date.now())
+	};
+	engine.snapshot.sheets = [sheet, ...engine.snapshot.sheets];
+	engine.snapshot.entriesBySheet[sheet.id.toString()] = [];
+	engine.snapshot.pending.push({
+		kind: "createSheet",
+		tempId: sheet.id.toString(),
+		name: input.name,
+		date: input.date
+	});
+	commit(engine);
+	return sheet;
+}
+function updateSheetLocal(principal, input) {
+	const engine = getEngine(principal);
+	engine.snapshot.sheets = engine.snapshot.sheets.map((sheet) => sheet.id === input.id ? {
+		...sheet,
+		name: input.name,
+		date: input.date
+	} : sheet);
+	if (isTempId(input.id)) {
+		const create = engine.snapshot.pending.find((op) => op.kind === "createSheet" && op.tempId === input.id.toString());
+		if (create && create.kind === "createSheet") {
+			create.name = input.name;
+			create.date = input.date;
+		}
+	} else engine.snapshot.pending.push({
+		kind: "updateSheet",
+		sheetId: input.id.toString(),
+		name: input.name,
+		date: input.date
+	});
+	commit(engine);
+}
+function addEntryLocal(principal, input) {
+	const engine = getEngine(principal);
+	const key = input.sheetId.toString();
+	const entry = {
+		id: nextTempId(),
+		sheetId: input.sheetId,
+		description: input.description,
+		transactionType: input.transactionType,
+		amount: input.amount,
+		createdAt: BigInt(Date.now())
+	};
+	engine.snapshot.entriesBySheet[key] = [entry, ...engine.snapshot.entriesBySheet[key] ?? []];
+	engine.snapshot.pending.push({
+		kind: "addEntry",
+		tempId: entry.id.toString(),
+		sheetId: key,
+		description: input.description,
+		transactionType: input.transactionType,
+		amount: input.amount.toString()
+	});
+	recomputeSheet(engine, input.sheetId);
+	commit(engine);
+	return entry;
+}
+function updateEntryLocal(principal, input) {
+	const engine = getEngine(principal);
+	const key = input.sheetId.toString();
+	engine.snapshot.entriesBySheet[key] = (engine.snapshot.entriesBySheet[key] ?? []).map((entry) => entry.id === input.entryId ? {
+		...entry,
+		description: input.description,
+		transactionType: input.transactionType,
+		amount: input.amount
+	} : entry);
+	if (isTempId(input.entryId)) {
+		const add = engine.snapshot.pending.find((op) => op.kind === "addEntry" && op.tempId === input.entryId.toString());
+		if (add && add.kind === "addEntry") {
+			add.description = input.description;
+			add.transactionType = input.transactionType;
+			add.amount = input.amount.toString();
+		}
+	} else engine.snapshot.pending.push({
+		kind: "updateEntry",
+		entryId: input.entryId.toString(),
+		sheetId: key,
+		description: input.description,
+		transactionType: input.transactionType,
+		amount: input.amount.toString()
+	});
+	recomputeSheet(engine, input.sheetId);
+	commit(engine);
+}
+function deleteEntryLocal(principal, input) {
+	const engine = getEngine(principal);
+	const key = input.sheetId.toString();
+	engine.snapshot.entriesBySheet[key] = (engine.snapshot.entriesBySheet[key] ?? []).filter((entry) => entry.id !== input.entryId);
+	if (isTempId(input.entryId)) engine.snapshot.pending = engine.snapshot.pending.filter((op) => !(op.kind === "addEntry" && op.tempId === input.entryId.toString()));
+	else engine.snapshot.pending.push({
+		kind: "deleteEntry",
+		entryId: input.entryId.toString(),
+		sheetId: key
+	});
+	recomputeSheet(engine, input.sheetId);
+	commit(engine);
+}
+function replaceTempId(engine, tempId, realId) {
+	const temp = BigInt(tempId);
+	engine.snapshot.sheets = engine.snapshot.sheets.map((sheet) => sheet.id === temp ? {
+		...sheet,
+		id: realId
+	} : sheet);
+	const entries = engine.snapshot.entriesBySheet[tempId];
+	if (entries) {
+		delete engine.snapshot.entriesBySheet[tempId];
+		engine.snapshot.entriesBySheet[realId.toString()] = entries.map((entry) => ({
+			...entry,
+			sheetId: realId
+		}));
+	}
+	for (const op of engine.snapshot.pending) if (op.kind === "addEntry" && op.sheetId === tempId) op.sheetId = realId.toString();
+}
+async function applyOp(engine, actor, op) {
+	switch (op.kind) {
+		case "createSheet": {
+			const created = await actor.createSheet(op.name, op.date);
+			replaceTempId(engine, op.tempId, created.id);
+			break;
+		}
+		case "updateSheet":
+			await actor.updateSheet(BigInt(op.sheetId), op.name, op.date);
+			break;
+		case "deleteSheet":
+			await actor.deleteSheet(BigInt(op.sheetId));
+			break;
+		case "addEntry": {
+			const created = await actor.addEntry(BigInt(op.sheetId), op.description, op.transactionType, BigInt(op.amount));
+			if (created) {
+				const key = op.sheetId;
+				engine.snapshot.entriesBySheet[key] = (engine.snapshot.entriesBySheet[key] ?? []).map((entry) => entry.id === BigInt(op.tempId) ? {
+					...entry,
+					id: created.id
+				} : entry);
+			}
+			break;
+		}
+		case "updateEntry":
+			await actor.updateEntry(BigInt(op.entryId), op.description, op.transactionType, BigInt(op.amount));
+			break;
+		case "deleteEntry": await actor.deleteEntry(BigInt(op.entryId));
+	}
+}
+async function refreshFromServer(engine, actor) {
+	const sheets = await actor.listSheets();
+	const entriesBySheet = {};
+	for (const sheet of sheets) entriesBySheet[sheet.id.toString()] = await actor.listEntries(sheet.id);
+	engine.snapshot.sheets = sortSheets(sheets);
+	engine.snapshot.entriesBySheet = entriesBySheet;
+}
+/**
+* Replay the pending queue, then refresh from the server. Safe to call often:
+* concurrent calls collapse into one run, and a call made mid-run schedules a
+* single follow-up pass.
+*/
+async function syncNow(principal, actor) {
+	const engine = getEngine(principal);
+	if (!actor) return;
+	if (engine.running) {
+		engine.rerun = true;
+		return;
+	}
+	engine.running = true;
+	engine.status = "syncing";
+	emit(engine);
+	try {
+		do {
+			engine.rerun = false;
+			while (engine.snapshot.pending.length > 0) {
+				const op = engine.snapshot.pending[0];
+				await applyOp(engine, actor, op);
+				engine.snapshot.pending.shift();
+				commit(engine);
+			}
+			await refreshFromServer(engine, actor);
+			engine.lastSyncedAt = Date.now();
+			commit(engine);
+		} while (engine.rerun);
+		engine.status = "idle";
+	} catch {
+		engine.status = "error";
+	} finally {
+		engine.running = false;
+		emit(engine);
+	}
+}
+//#endregion
+//#region src/hooks/useSheets.ts
+var EMPTY_SHEETS = [];
+var EMPTY_SYNC = {
+	status: "idle",
+	pendingCount: 0,
+	lastSyncedAt: null
+};
+/** The signed-in principal, or undefined while signed out. */
+function usePrincipal() {
+	const { identity } = useInternetIdentity();
+	if (!identity) return void 0;
+	const principal = identity.getPrincipal();
+	return principal.isAnonymous() ? void 0 : principal.toText();
+}
+/** Live view of the local snapshot for the signed-in user. */
+function useSheets() {
+	const principal = usePrincipal();
+	return {
+		data: (0, import_react.useSyncExternalStore)((0, import_react.useCallback)((listener) => principal ? subscribe$1(principal, listener) : () => void 0, [principal]), () => principal ? getSheets(principal) : EMPTY_SHEETS, () => EMPTY_SHEETS),
+		isLoading: false,
+		isError: false,
+		refetch: () => void 0
+	};
+}
+function useCreateSheet() {
+	const principal = usePrincipal();
+	return {
+		isPending: false,
+		isError: false,
+		mutate: (input, options) => {
+			if (!principal) return;
+			const sheet = createSheetLocal(principal, input);
+			options?.onSuccess?.(sheet);
+		}
+	};
+}
+function useUpdateSheet() {
+	const principal = usePrincipal();
+	return {
+		isPending: false,
+		isError: false,
+		mutate: (input, options) => {
+			if (!principal) return;
+			updateSheetLocal(principal, input);
+			options?.onSuccess?.();
+		}
+	};
+}
+/** Pending-change count and sync status for the signed-in user. */
+function useSyncState() {
+	const principal = usePrincipal();
+	return (0, import_react.useSyncExternalStore)((0, import_react.useCallback)((listener) => principal ? subscribe$1(principal, listener) : () => void 0, [principal]), () => principal ? getSyncState(principal) : EMPTY_SYNC, () => EMPTY_SYNC);
+}
+//#endregion
+//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/lucide-react@0.511.0_react@19.1.5/node_modules/lucide-react/dist/esm/shared/src/utils.js
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var toKebabCase = (string) => string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+var toCamelCase = (string) => string.replace(/^([A-Z])|[\s-_]+(\w)/g, (match, p1, p2) => p2 ? p2.toUpperCase() : p1.toLowerCase());
+var toPascalCase = (string) => {
+	const camelCase = toCamelCase(string);
+	return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
+};
+var mergeClasses = (...classes) => classes.filter((className, index, array) => {
+	return Boolean(className) && className.trim() !== "" && array.indexOf(className) === index;
+}).join(" ").trim();
+var hasA11yProp = (props) => {
+	for (const prop in props) if (prop.startsWith("aria-") || prop === "role" || prop === "title") return true;
+};
+//#endregion
+//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/lucide-react@0.511.0_react@19.1.5/node_modules/lucide-react/dist/esm/defaultAttributes.js
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var defaultAttributes = {
+	xmlns: "http://www.w3.org/2000/svg",
+	width: 24,
+	height: 24,
+	viewBox: "0 0 24 24",
+	fill: "none",
+	stroke: "currentColor",
+	strokeWidth: 2,
+	strokeLinecap: "round",
+	strokeLinejoin: "round"
+};
+//#endregion
+//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/lucide-react@0.511.0_react@19.1.5/node_modules/lucide-react/dist/esm/Icon.js
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Icon = (0, import_react.forwardRef)(({ color = "currentColor", size = 24, strokeWidth = 2, absoluteStrokeWidth, className = "", children, iconNode, ...rest }, ref) => (0, import_react.createElement)("svg", {
+	ref,
+	...defaultAttributes,
+	width: size,
+	height: size,
+	stroke: color,
+	strokeWidth: absoluteStrokeWidth ? Number(strokeWidth) * 24 / Number(size) : strokeWidth,
+	className: mergeClasses("lucide", className),
+	...!children && !hasA11yProp(rest) && { "aria-hidden": "true" },
+	...rest
+}, [...iconNode.map(([tag, attrs]) => (0, import_react.createElement)(tag, attrs)), ...Array.isArray(children) ? children : [children]]));
+//#endregion
+//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/lucide-react@0.511.0_react@19.1.5/node_modules/lucide-react/dist/esm/createLucideIcon.js
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var createLucideIcon = (iconName, iconNode) => {
+	const Component = (0, import_react.forwardRef)(({ className, ...props }, ref) => (0, import_react.createElement)(Icon, {
+		ref,
+		iconNode,
+		className: mergeClasses(`lucide-${toKebabCase(toPascalCase(iconName))}`, `lucide-${iconName}`, className),
+		...props
+	}));
+	Component.displayName = toPascalCase(iconName);
+	return Component;
+};
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ArrowDownLeft = createLucideIcon("arrow-down-left", [["path", {
+	d: "M17 7 7 17",
+	key: "15tmo1"
+}], ["path", {
+	d: "M17 17H7V7",
+	key: "1org7z"
+}]]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ArrowLeft = createLucideIcon("arrow-left", [["path", {
+	d: "m12 19-7-7 7-7",
+	key: "1l729n"
+}], ["path", {
+	d: "M19 12H5",
+	key: "x3x0zl"
+}]]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ArrowUpRight = createLucideIcon("arrow-up-right", [["path", {
+	d: "M7 7h10v10",
+	key: "1tivn9"
+}], ["path", {
+	d: "M7 17 17 7",
+	key: "1vkiza"
+}]]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var BookOpen = createLucideIcon("book-open", [["path", {
+	d: "M12 7v14",
+	key: "1akyts"
+}], ["path", {
+	d: "M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z",
+	key: "ruj8y"
+}]]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var CalendarDays = createLucideIcon("calendar-days", [
+	["path", {
+		d: "M8 2v4",
+		key: "1cmpym"
+	}],
+	["path", {
+		d: "M16 2v4",
+		key: "4m81vk"
+	}],
+	["rect", {
+		width: "18",
+		height: "18",
+		x: "3",
+		y: "4",
+		rx: "2",
+		key: "1hopcy"
+	}],
+	["path", {
+		d: "M3 10h18",
+		key: "8toen8"
+	}],
+	["path", {
+		d: "M8 14h.01",
+		key: "6423bh"
+	}],
+	["path", {
+		d: "M12 14h.01",
+		key: "1etili"
+	}],
+	["path", {
+		d: "M16 14h.01",
+		key: "1gbofw"
+	}],
+	["path", {
+		d: "M8 18h.01",
+		key: "lrp35t"
+	}],
+	["path", {
+		d: "M12 18h.01",
+		key: "mhygvu"
+	}],
+	["path", {
+		d: "M16 18h.01",
+		key: "kzsmim"
+	}]
+]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Check = createLucideIcon("check", [["path", {
+	d: "M20 6 9 17l-5-5",
+	key: "1gmf2c"
+}]]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ChevronDown = createLucideIcon("chevron-down", [["path", {
+	d: "m6 9 6 6 6-6",
+	key: "qrunsl"
+}]]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ChevronLeft = createLucideIcon("chevron-left", [["path", {
+	d: "m15 18-6-6 6-6",
+	key: "1wnfg3"
+}]]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ChevronRight = createLucideIcon("chevron-right", [["path", {
+	d: "m9 18 6-6-6-6",
+	key: "mthhwq"
+}]]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var CloudOff = createLucideIcon("cloud-off", [
+	["path", {
+		d: "m2 2 20 20",
+		key: "1ooewy"
+	}],
+	["path", {
+		d: "M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193",
+		key: "yfwify"
+	}],
+	["path", {
+		d: "M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07",
+		key: "jlfiyv"
+	}]
+]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var NotebookPen = createLucideIcon("notebook-pen", [
+	["path", {
+		d: "M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4",
+		key: "re6nr2"
+	}],
+	["path", {
+		d: "M2 6h4",
+		key: "aawbzj"
+	}],
+	["path", {
+		d: "M2 10h4",
+		key: "l0bgd4"
+	}],
+	["path", {
+		d: "M2 14h4",
+		key: "1gsvsf"
+	}],
+	["path", {
+		d: "M2 18h4",
+		key: "1bu2t1"
+	}],
+	["path", {
+		d: "M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z",
+		key: "pqwjuv"
+	}]
+]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Pencil = createLucideIcon("pencil", [["path", {
+	d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
+	key: "1a8usu"
+}], ["path", {
+	d: "m15 5 4 4",
+	key: "1mk7zo"
+}]]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Plus = createLucideIcon("plus", [["path", {
+	d: "M5 12h14",
+	key: "1ays0h"
+}], ["path", {
+	d: "M12 5v14",
+	key: "s699le"
+}]]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var RefreshCw = createLucideIcon("refresh-cw", [
+	["path", {
+		d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8",
+		key: "v9h5vc"
+	}],
+	["path", {
+		d: "M21 3v5h-5",
+		key: "1q7to0"
+	}],
+	["path", {
+		d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16",
+		key: "3uifl3"
+	}],
+	["path", {
+		d: "M8 16H3v5",
+		key: "1cv678"
+	}]
+]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Trash2 = createLucideIcon("trash-2", [
+	["path", {
+		d: "M3 6h18",
+		key: "d0wm0j"
+	}],
+	["path", {
+		d: "M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6",
+		key: "4alrt4"
+	}],
+	["path", {
+		d: "M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2",
+		key: "v07s0e"
+	}],
+	["line", {
+		x1: "10",
+		x2: "10",
+		y1: "11",
+		y2: "17",
+		key: "1uufr5"
+	}],
+	["line", {
+		x1: "14",
+		x2: "14",
+		y1: "11",
+		y2: "17",
+		key: "xtxkd"
+	}]
+]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var X = createLucideIcon("x", [["path", {
+	d: "M18 6 6 18",
+	key: "1bl5f8"
+}], ["path", {
+	d: "m6 6 12 12",
+	key: "d8bk6v"
+}]]);
+//#endregion
+//#region src/components/OfflineBanner.tsx
+/**
+* Friendly, plain-language connection and saving status. Shown when offline,
+* while saved changes are still waiting to reach the server, or briefly after
+* everything has been saved.
+*/
+function OfflineBanner() {
+	const online = useOnlineStatus();
+	const { pendingCount, status } = useSyncState();
+	const offline = !online;
+	const syncing = online && (status === "syncing" || pendingCount > 0);
+	const justSaved = online && !syncing && status === "idle" && pendingCount === 0;
+	if (offline) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("output", {
+		"data-ocid": "offline.banner",
+		"aria-live": "polite",
+		className: "flex items-start gap-3 border-b border-warning/40 bg-warning/15 px-5 py-3 text-warning-foreground",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			className: "mt-0.5 shrink-0",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloudOff, {
+				"aria-hidden": "true",
+				className: "size-5"
+			})
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "min-w-0 text-sm leading-snug",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "font-semibold",
+				children: "ഇപ്പോൾ ഇന്റർനെറ്റ് ഇല്ല — നിങ്ങളുടെ മാറ്റങ്ങൾ ഈ ഫോണിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-xs opacity-90",
+				children: "You are offline. Your changes are saved on this phone and will sync when the internet returns."
+			})]
+		})]
+	});
+	if (syncing) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("output", {
+		"data-ocid": "offline.syncing_banner",
+		"aria-live": "polite",
+		className: "flex items-start gap-3 border-b border-accent/30 bg-accent/10 px-5 py-3 text-foreground",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			className: "mt-0.5 shrink-0",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, {
+				"aria-hidden": "true",
+				className: "size-5 animate-spin"
+			})
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "min-w-0 text-sm leading-snug",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "font-semibold",
+				children: pendingCount > 0 ? `${pendingCount} മാറ്റം അയയ്ക്കാൻ ബാക്കിയുണ്ട്…` : "മാറ്റങ്ങൾ അയയ്ക്കുന്നു…"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-xs opacity-90",
+				children: pendingCount > 0 ? `Saving ${pendingCount} change${pendingCount === 1 ? "" : "s"} to the server now.` : "Saving your changes to the server now."
+			})]
+		})]
+	});
+	if (justSaved) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("output", {
+		"data-ocid": "offline.saved_banner",
+		"aria-live": "polite",
+		className: "flex items-center gap-3 border-b border-accent/30 bg-accent/10 px-5 py-2.5 text-foreground",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			className: "shrink-0 text-accent",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, {
+				"aria-hidden": "true",
+				className: "size-5"
+			})
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+			className: "min-w-0 text-sm font-medium leading-snug",
+			children: "എല്ലാം സേവ് ചെയ്തു · All changes saved"
+		})]
+	});
+	return null;
+}
+//#endregion
+//#region src/hooks/useSyncDriver.ts
+/**
+* Keeps the local snapshot in step with the backend: syncs once when the app
+* opens online, again whenever the connection returns, and shortly after any
+* new change is queued while online.
+*/
+function useSyncDriver() {
+	const principal = usePrincipal();
+	const online = useOnlineStatus();
+	const { actor } = useActor(createActor);
+	const { pendingCount } = useSyncState();
+	const timer = (0, import_react.useRef)(null);
+	(0, import_react.useEffect)(() => {
+		if (!principal || !actor || !online) return;
+		syncNow(principal, actor);
+	}, [
+		principal,
+		actor,
+		online
+	]);
+	(0, import_react.useEffect)(() => {
+		if (!principal || !actor || !online || pendingCount === 0) return;
+		if (timer.current) clearTimeout(timer.current);
+		timer.current = setTimeout(() => {
+			syncNow(principal, actor);
+		}, 800);
+		return () => {
+			if (timer.current) clearTimeout(timer.current);
+		};
+	}, [
+		principal,
+		actor,
+		online,
+		pendingCount
+	]);
+}
+//#endregion
 //#region src/components/AppShell.tsx
 function AppShell({ children }) {
+	useSyncDriver();
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "flex min-h-dvh flex-col bg-background",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
 				className: "sticky top-0 z-20 border-b border-border bg-card shadow-subtle",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "mx-auto flex w-full max-w-xl items-center justify-between gap-3 px-5 py-4",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "min-w-0",
@@ -33163,7 +34527,7 @@ function AppShell({ children }) {
 							children: "Ummachi Web"
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SignInButton, { className: "shrink-0 rounded-full border border-border bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition-smooth hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-60" })]
-				})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OfflineBanner, {})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
 				className: "bg-warm-glow flex-1",
@@ -35952,321 +37316,6 @@ function Button$1({ className, variant, size, asChild = false, ...props }) {
 		...props
 	});
 }
-//#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/lucide-react@0.511.0_react@19.1.5/node_modules/lucide-react/dist/esm/shared/src/utils.js
-/**
-* @license lucide-react v0.511.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var toKebabCase = (string) => string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
-var toCamelCase = (string) => string.replace(/^([A-Z])|[\s-_]+(\w)/g, (match, p1, p2) => p2 ? p2.toUpperCase() : p1.toLowerCase());
-var toPascalCase = (string) => {
-	const camelCase = toCamelCase(string);
-	return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
-};
-var mergeClasses = (...classes) => classes.filter((className, index, array) => {
-	return Boolean(className) && className.trim() !== "" && array.indexOf(className) === index;
-}).join(" ").trim();
-var hasA11yProp = (props) => {
-	for (const prop in props) if (prop.startsWith("aria-") || prop === "role" || prop === "title") return true;
-};
-//#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/lucide-react@0.511.0_react@19.1.5/node_modules/lucide-react/dist/esm/defaultAttributes.js
-/**
-* @license lucide-react v0.511.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var defaultAttributes = {
-	xmlns: "http://www.w3.org/2000/svg",
-	width: 24,
-	height: 24,
-	viewBox: "0 0 24 24",
-	fill: "none",
-	stroke: "currentColor",
-	strokeWidth: 2,
-	strokeLinecap: "round",
-	strokeLinejoin: "round"
-};
-//#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/lucide-react@0.511.0_react@19.1.5/node_modules/lucide-react/dist/esm/Icon.js
-/**
-* @license lucide-react v0.511.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Icon = (0, import_react.forwardRef)(({ color = "currentColor", size = 24, strokeWidth = 2, absoluteStrokeWidth, className = "", children, iconNode, ...rest }, ref) => (0, import_react.createElement)("svg", {
-	ref,
-	...defaultAttributes,
-	width: size,
-	height: size,
-	stroke: color,
-	strokeWidth: absoluteStrokeWidth ? Number(strokeWidth) * 24 / Number(size) : strokeWidth,
-	className: mergeClasses("lucide", className),
-	...!children && !hasA11yProp(rest) && { "aria-hidden": "true" },
-	...rest
-}, [...iconNode.map(([tag, attrs]) => (0, import_react.createElement)(tag, attrs)), ...Array.isArray(children) ? children : [children]]));
-//#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/lucide-react@0.511.0_react@19.1.5/node_modules/lucide-react/dist/esm/createLucideIcon.js
-/**
-* @license lucide-react v0.511.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var createLucideIcon = (iconName, iconNode) => {
-	const Component = (0, import_react.forwardRef)(({ className, ...props }, ref) => (0, import_react.createElement)(Icon, {
-		ref,
-		iconNode,
-		className: mergeClasses(`lucide-${toKebabCase(toPascalCase(iconName))}`, `lucide-${iconName}`, className),
-		...props
-	}));
-	Component.displayName = toPascalCase(iconName);
-	return Component;
-};
-/**
-* @license lucide-react v0.511.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var ArrowDownLeft = createLucideIcon("arrow-down-left", [["path", {
-	d: "M17 7 7 17",
-	key: "15tmo1"
-}], ["path", {
-	d: "M17 17H7V7",
-	key: "1org7z"
-}]]);
-/**
-* @license lucide-react v0.511.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var ArrowLeft = createLucideIcon("arrow-left", [["path", {
-	d: "m12 19-7-7 7-7",
-	key: "1l729n"
-}], ["path", {
-	d: "M19 12H5",
-	key: "x3x0zl"
-}]]);
-/**
-* @license lucide-react v0.511.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var ArrowUpRight = createLucideIcon("arrow-up-right", [["path", {
-	d: "M7 7h10v10",
-	key: "1tivn9"
-}], ["path", {
-	d: "M7 17 17 7",
-	key: "1vkiza"
-}]]);
-/**
-* @license lucide-react v0.511.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var BookOpen = createLucideIcon("book-open", [["path", {
-	d: "M12 7v14",
-	key: "1akyts"
-}], ["path", {
-	d: "M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z",
-	key: "ruj8y"
-}]]);
-/**
-* @license lucide-react v0.511.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var CalendarDays = createLucideIcon("calendar-days", [
-	["path", {
-		d: "M8 2v4",
-		key: "1cmpym"
-	}],
-	["path", {
-		d: "M16 2v4",
-		key: "4m81vk"
-	}],
-	["rect", {
-		width: "18",
-		height: "18",
-		x: "3",
-		y: "4",
-		rx: "2",
-		key: "1hopcy"
-	}],
-	["path", {
-		d: "M3 10h18",
-		key: "8toen8"
-	}],
-	["path", {
-		d: "M8 14h.01",
-		key: "6423bh"
-	}],
-	["path", {
-		d: "M12 14h.01",
-		key: "1etili"
-	}],
-	["path", {
-		d: "M16 14h.01",
-		key: "1gbofw"
-	}],
-	["path", {
-		d: "M8 18h.01",
-		key: "lrp35t"
-	}],
-	["path", {
-		d: "M12 18h.01",
-		key: "mhygvu"
-	}],
-	["path", {
-		d: "M16 18h.01",
-		key: "kzsmim"
-	}]
-]);
-/**
-* @license lucide-react v0.511.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var ChevronDown = createLucideIcon("chevron-down", [["path", {
-	d: "m6 9 6 6 6-6",
-	key: "qrunsl"
-}]]);
-/**
-* @license lucide-react v0.511.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var ChevronLeft = createLucideIcon("chevron-left", [["path", {
-	d: "m15 18-6-6 6-6",
-	key: "1wnfg3"
-}]]);
-/**
-* @license lucide-react v0.511.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var ChevronRight = createLucideIcon("chevron-right", [["path", {
-	d: "m9 18 6-6-6-6",
-	key: "mthhwq"
-}]]);
-/**
-* @license lucide-react v0.511.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var NotebookPen = createLucideIcon("notebook-pen", [
-	["path", {
-		d: "M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4",
-		key: "re6nr2"
-	}],
-	["path", {
-		d: "M2 6h4",
-		key: "aawbzj"
-	}],
-	["path", {
-		d: "M2 10h4",
-		key: "l0bgd4"
-	}],
-	["path", {
-		d: "M2 14h4",
-		key: "1gsvsf"
-	}],
-	["path", {
-		d: "M2 18h4",
-		key: "1bu2t1"
-	}],
-	["path", {
-		d: "M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z",
-		key: "pqwjuv"
-	}]
-]);
-/**
-* @license lucide-react v0.511.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Pencil = createLucideIcon("pencil", [["path", {
-	d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
-	key: "1a8usu"
-}], ["path", {
-	d: "m15 5 4 4",
-	key: "1mk7zo"
-}]]);
-/**
-* @license lucide-react v0.511.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Plus = createLucideIcon("plus", [["path", {
-	d: "M5 12h14",
-	key: "1ays0h"
-}], ["path", {
-	d: "M12 5v14",
-	key: "s699le"
-}]]);
-/**
-* @license lucide-react v0.511.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Trash2 = createLucideIcon("trash-2", [
-	["path", {
-		d: "M3 6h18",
-		key: "d0wm0j"
-	}],
-	["path", {
-		d: "M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6",
-		key: "4alrt4"
-	}],
-	["path", {
-		d: "M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2",
-		key: "v07s0e"
-	}],
-	["line", {
-		x1: "10",
-		x2: "10",
-		y1: "11",
-		y2: "17",
-		key: "1uufr5"
-	}],
-	["line", {
-		x1: "14",
-		x2: "14",
-		y1: "11",
-		y2: "17",
-		key: "xtxkd"
-	}]
-]);
-/**
-* @license lucide-react v0.511.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var X = createLucideIcon("x", [["path", {
-	d: "M18 6 6 18",
-	key: "1bl5f8"
-}], ["path", {
-	d: "m6 6 12 12",
-	key: "d8bk6v"
-}]]);
 //#endregion
 //#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@date-fns+tz@1.4.1/node_modules/@date-fns/tz/tzName/index.js
 /**
@@ -47390,593 +48439,6 @@ function PopoverContent({ className, align = "center", sideOffset = 4, ...props 
 		...props
 	}) });
 }
-var Result__1 = Variant({
-	"ok": Null,
-	"err": Variant({
-		"FrontendOriginsNotConfigured": Null,
-		"MixedSsoSources": Record({
-			"otherKeys": Vec(Text),
-			"ssoKeys": Vec(Text)
-		}),
-		"Stale": Record({ "ageNs": Nat }),
-		"MalformedCandid": Null,
-		"AmbiguousAttribute": Record({
-			"field": Text,
-			"sources": Vec(Text)
-		}),
-		"NoAttributes": Null,
-		"UnknownNonce": Null,
-		"UntrustedSsoSource": Record({ "domain": Text }),
-		"MissingField": Text,
-		"FrontendOriginMismatch": Record({
-			"got": Text,
-			"expected": Vec(Text)
-		})
-	})
-});
-var SheetId = Nat;
-var TransactionType$1 = Variant({
-	"moneyIn": Null,
-	"moneyOut": Null
-});
-var EntryId = Nat;
-var Timestamp = Int;
-var Entry = Record({
-	"id": EntryId,
-	"transactionType": TransactionType$1,
-	"createdAt": Timestamp,
-	"description": Text,
-	"sheetId": SheetId,
-	"amount": Nat
-});
-var UserRole = Variant({
-	"admin": Null,
-	"user": Null,
-	"guest": Null
-});
-var SheetSummary = Record({
-	"id": SheetId,
-	"balance": Int,
-	"date": Text,
-	"totalIn": Nat,
-	"name": Text,
-	"createdAt": Timestamp,
-	"totalOut": Nat
-});
-var Result = Record({
-	"hasMore": Bool,
-	"rows": Vec(Vec(Record({
-		"value": Variant({
-			"int": Int,
-			"nat": Nat,
-			"float": Float64,
-			"bool": Bool,
-			"null": Null,
-			"text": Text
-		}),
-		"name": Text
-	})))
-});
-Service({
-	"_initialize_access_control": Func([], [], []),
-	"_internet_identity_sign_in_finish": Func([], [Result__1], []),
-	"_internet_identity_sign_in_start": Func([], [Vec(Nat8)], []),
-	"addEntry": Func([
-		SheetId,
-		Text,
-		TransactionType$1,
-		Nat
-	], [Opt(Entry)], []),
-	"assignCallerUserRole": Func([Principal, UserRole], [], []),
-	"createSheet": Func([Text, Text], [SheetSummary], []),
-	"deleteEntry": Func([EntryId], [Bool], []),
-	"deleteSheet": Func([SheetId], [Bool], []),
-	"execute": Func([Text], [Result], ["query"]),
-	"getApiDoc": Func([], [Text], ["query"]),
-	"getCallerUserRole": Func([], [UserRole], ["query"]),
-	"isCallerAdmin": Func([], [Bool], ["query"]),
-	"listEntries": Func([SheetId], [Vec(Entry)], ["query"]),
-	"listSheets": Func([], [Vec(SheetSummary)], ["query"]),
-	"schema": Func([], [Text], ["query"]),
-	"updateEntry": Func([
-		EntryId,
-		Text,
-		TransactionType$1,
-		Nat
-	], [Opt(Entry)], []),
-	"updateSheet": Func([
-		SheetId,
-		Text,
-		Text
-	], [Opt(SheetSummary)], [])
-});
-var idlFactory = ({ IDL }) => {
-	const Error = IDL.Variant({
-		"FrontendOriginsNotConfigured": IDL.Null,
-		"MixedSsoSources": IDL.Record({
-			"otherKeys": IDL.Vec(IDL.Text),
-			"ssoKeys": IDL.Vec(IDL.Text)
-		}),
-		"Stale": IDL.Record({ "ageNs": IDL.Nat }),
-		"MalformedCandid": IDL.Null,
-		"AmbiguousAttribute": IDL.Record({
-			"field": IDL.Text,
-			"sources": IDL.Vec(IDL.Text)
-		}),
-		"NoAttributes": IDL.Null,
-		"UnknownNonce": IDL.Null,
-		"UntrustedSsoSource": IDL.Record({ "domain": IDL.Text }),
-		"MissingField": IDL.Text,
-		"FrontendOriginMismatch": IDL.Record({
-			"got": IDL.Text,
-			"expected": IDL.Vec(IDL.Text)
-		})
-	});
-	const Result__1 = IDL.Variant({
-		"ok": IDL.Null,
-		"err": Error
-	});
-	const SheetId = IDL.Nat;
-	const TransactionType = IDL.Variant({
-		"moneyIn": IDL.Null,
-		"moneyOut": IDL.Null
-	});
-	const EntryId = IDL.Nat;
-	const Timestamp = IDL.Int;
-	const Entry = IDL.Record({
-		"id": EntryId,
-		"transactionType": TransactionType,
-		"createdAt": Timestamp,
-		"description": IDL.Text,
-		"sheetId": SheetId,
-		"amount": IDL.Nat
-	});
-	const UserRole = IDL.Variant({
-		"admin": IDL.Null,
-		"user": IDL.Null,
-		"guest": IDL.Null
-	});
-	const SheetSummary = IDL.Record({
-		"id": SheetId,
-		"balance": IDL.Int,
-		"date": IDL.Text,
-		"totalIn": IDL.Nat,
-		"name": IDL.Text,
-		"createdAt": Timestamp,
-		"totalOut": IDL.Nat
-	});
-	const Value = IDL.Variant({
-		"int": IDL.Int,
-		"nat": IDL.Nat,
-		"float": IDL.Float64,
-		"bool": IDL.Bool,
-		"null": IDL.Null,
-		"text": IDL.Text
-	});
-	const Cell = IDL.Record({
-		"value": Value,
-		"name": IDL.Text
-	});
-	const Result = IDL.Record({
-		"hasMore": IDL.Bool,
-		"rows": IDL.Vec(IDL.Vec(Cell))
-	});
-	return IDL.Service({
-		"_initialize_access_control": IDL.Func([], [], []),
-		"_internet_identity_sign_in_finish": IDL.Func([], [Result__1], []),
-		"_internet_identity_sign_in_start": IDL.Func([], [IDL.Vec(IDL.Nat8)], []),
-		"addEntry": IDL.Func([
-			SheetId,
-			IDL.Text,
-			TransactionType,
-			IDL.Nat
-		], [IDL.Opt(Entry)], []),
-		"assignCallerUserRole": IDL.Func([IDL.Principal, UserRole], [], []),
-		"createSheet": IDL.Func([IDL.Text, IDL.Text], [SheetSummary], []),
-		"deleteEntry": IDL.Func([EntryId], [IDL.Bool], []),
-		"deleteSheet": IDL.Func([SheetId], [IDL.Bool], []),
-		"execute": IDL.Func([IDL.Text], [Result], ["query"]),
-		"getApiDoc": IDL.Func([], [IDL.Text], ["query"]),
-		"getCallerUserRole": IDL.Func([], [UserRole], ["query"]),
-		"isCallerAdmin": IDL.Func([], [IDL.Bool], ["query"]),
-		"listEntries": IDL.Func([SheetId], [IDL.Vec(Entry)], ["query"]),
-		"listSheets": IDL.Func([], [IDL.Vec(SheetSummary)], ["query"]),
-		"schema": IDL.Func([], [IDL.Text], ["query"]),
-		"updateEntry": IDL.Func([
-			EntryId,
-			IDL.Text,
-			TransactionType,
-			IDL.Nat
-		], [IDL.Opt(Entry)], []),
-		"updateSheet": IDL.Func([
-			SheetId,
-			IDL.Text,
-			IDL.Text
-		], [IDL.Opt(SheetSummary)], [])
-	});
-};
-//#endregion
-//#region src/backend.ts
-var TransactionType = /* @__PURE__ */ function(TransactionType) {
-	TransactionType["moneyIn"] = "moneyIn";
-	TransactionType["moneyOut"] = "moneyOut";
-	return TransactionType;
-}({});
-var Backend = class {
-	actor;
-	_uploadFile;
-	_downloadFile;
-	processError;
-	constructor(actor, _uploadFile, _downloadFile, processError) {
-		this.actor = actor;
-		this._uploadFile = _uploadFile;
-		this._downloadFile = _downloadFile;
-		this.processError = processError;
-	}
-	async _initialize_access_control() {
-		if (this.processError) try {
-			return await this.actor._initialize_access_control();
-		} catch (e) {
-			this.processError(e);
-			throw new Error("unreachable");
-		}
-		else return await this.actor._initialize_access_control();
-	}
-	async _internet_identity_sign_in_finish() {
-		if (this.processError) try {
-			const result = await this.actor._internet_identity_sign_in_finish();
-			return from_candid_Result__1_n1(this._uploadFile, this._downloadFile, result);
-		} catch (e) {
-			this.processError(e);
-			throw new Error("unreachable");
-		}
-		else {
-			const result = await this.actor._internet_identity_sign_in_finish();
-			return from_candid_Result__1_n1(this._uploadFile, this._downloadFile, result);
-		}
-	}
-	async _internet_identity_sign_in_start() {
-		if (this.processError) try {
-			return await this.actor._internet_identity_sign_in_start();
-		} catch (e) {
-			this.processError(e);
-			throw new Error("unreachable");
-		}
-		else return await this.actor._internet_identity_sign_in_start();
-	}
-	async addEntry(arg0, arg1, arg2, arg3) {
-		if (this.processError) try {
-			const result = await this.actor.addEntry(arg0, arg1, to_candid_TransactionType_n5(this._uploadFile, this._downloadFile, arg2), arg3);
-			return from_candid_opt_n6(this._uploadFile, this._downloadFile, result);
-		} catch (e) {
-			this.processError(e);
-			throw new Error("unreachable");
-		}
-		else {
-			const result = await this.actor.addEntry(arg0, arg1, to_candid_TransactionType_n5(this._uploadFile, this._downloadFile, arg2), arg3);
-			return from_candid_opt_n6(this._uploadFile, this._downloadFile, result);
-		}
-	}
-	async assignCallerUserRole(arg0, arg1) {
-		if (this.processError) try {
-			return await this.actor.assignCallerUserRole(arg0, to_candid_UserRole_n10(this._uploadFile, this._downloadFile, arg1));
-		} catch (e) {
-			this.processError(e);
-			throw new Error("unreachable");
-		}
-		else return await this.actor.assignCallerUserRole(arg0, to_candid_UserRole_n10(this._uploadFile, this._downloadFile, arg1));
-	}
-	async createSheet(arg0, arg1) {
-		if (this.processError) try {
-			return await this.actor.createSheet(arg0, arg1);
-		} catch (e) {
-			this.processError(e);
-			throw new Error("unreachable");
-		}
-		else return await this.actor.createSheet(arg0, arg1);
-	}
-	async deleteEntry(arg0) {
-		if (this.processError) try {
-			return await this.actor.deleteEntry(arg0);
-		} catch (e) {
-			this.processError(e);
-			throw new Error("unreachable");
-		}
-		else return await this.actor.deleteEntry(arg0);
-	}
-	async deleteSheet(arg0) {
-		if (this.processError) try {
-			return await this.actor.deleteSheet(arg0);
-		} catch (e) {
-			this.processError(e);
-			throw new Error("unreachable");
-		}
-		else return await this.actor.deleteSheet(arg0);
-	}
-	async execute(arg0) {
-		if (this.processError) try {
-			const result = await this.actor.execute(arg0);
-			return from_candid_Result_n11(this._uploadFile, this._downloadFile, result);
-		} catch (e) {
-			this.processError(e);
-			throw new Error("unreachable");
-		}
-		else {
-			const result = await this.actor.execute(arg0);
-			return from_candid_Result_n11(this._uploadFile, this._downloadFile, result);
-		}
-	}
-	async getApiDoc() {
-		if (this.processError) try {
-			return await this.actor.getApiDoc();
-		} catch (e) {
-			this.processError(e);
-			throw new Error("unreachable");
-		}
-		else return await this.actor.getApiDoc();
-	}
-	async getCallerUserRole() {
-		if (this.processError) try {
-			const result = await this.actor.getCallerUserRole();
-			return from_candid_UserRole_n19(this._uploadFile, this._downloadFile, result);
-		} catch (e) {
-			this.processError(e);
-			throw new Error("unreachable");
-		}
-		else {
-			const result = await this.actor.getCallerUserRole();
-			return from_candid_UserRole_n19(this._uploadFile, this._downloadFile, result);
-		}
-	}
-	async isCallerAdmin() {
-		if (this.processError) try {
-			return await this.actor.isCallerAdmin();
-		} catch (e) {
-			this.processError(e);
-			throw new Error("unreachable");
-		}
-		else return await this.actor.isCallerAdmin();
-	}
-	async listEntries(arg0) {
-		if (this.processError) try {
-			const result = await this.actor.listEntries(arg0);
-			return from_candid_vec_n20(this._uploadFile, this._downloadFile, result);
-		} catch (e) {
-			this.processError(e);
-			throw new Error("unreachable");
-		}
-		else {
-			const result = await this.actor.listEntries(arg0);
-			return from_candid_vec_n20(this._uploadFile, this._downloadFile, result);
-		}
-	}
-	async listSheets() {
-		if (this.processError) try {
-			return await this.actor.listSheets();
-		} catch (e) {
-			this.processError(e);
-			throw new Error("unreachable");
-		}
-		else return await this.actor.listSheets();
-	}
-	async schema() {
-		if (this.processError) try {
-			return await this.actor.schema();
-		} catch (e) {
-			this.processError(e);
-			throw new Error("unreachable");
-		}
-		else return await this.actor.schema();
-	}
-	async updateEntry(arg0, arg1, arg2, arg3) {
-		if (this.processError) try {
-			const result = await this.actor.updateEntry(arg0, arg1, to_candid_TransactionType_n5(this._uploadFile, this._downloadFile, arg2), arg3);
-			return from_candid_opt_n6(this._uploadFile, this._downloadFile, result);
-		} catch (e) {
-			this.processError(e);
-			throw new Error("unreachable");
-		}
-		else {
-			const result = await this.actor.updateEntry(arg0, arg1, to_candid_TransactionType_n5(this._uploadFile, this._downloadFile, arg2), arg3);
-			return from_candid_opt_n6(this._uploadFile, this._downloadFile, result);
-		}
-	}
-	async updateSheet(arg0, arg1, arg2) {
-		if (this.processError) try {
-			const result = await this.actor.updateSheet(arg0, arg1, arg2);
-			return from_candid_opt_n21(this._uploadFile, this._downloadFile, result);
-		} catch (e) {
-			this.processError(e);
-			throw new Error("unreachable");
-		}
-		else {
-			const result = await this.actor.updateSheet(arg0, arg1, arg2);
-			return from_candid_opt_n21(this._uploadFile, this._downloadFile, result);
-		}
-	}
-};
-function from_candid_Cell_n15(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n16(_uploadFile, _downloadFile, value);
-}
-function from_candid_Entry_n7(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n8(_uploadFile, _downloadFile, value);
-}
-function from_candid_Error_n3(_uploadFile, _downloadFile, value) {
-	return from_candid_variant_n4(_uploadFile, _downloadFile, value);
-}
-function from_candid_Result__1_n1(_uploadFile, _downloadFile, value) {
-	return from_candid_variant_n2(_uploadFile, _downloadFile, value);
-}
-function from_candid_Result_n11(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n12(_uploadFile, _downloadFile, value);
-}
-function from_candid_TransactionType_n9(_uploadFile, _downloadFile, value) {
-	return "moneyIn" in value ? "moneyIn" : "moneyOut" in value ? "moneyOut" : value;
-}
-function from_candid_UserRole_n19(_uploadFile, _downloadFile, value) {
-	return "admin" in value ? "admin" : "user" in value ? "user" : "guest" in value ? "guest" : value;
-}
-function from_candid_Value_n17(_uploadFile, _downloadFile, value) {
-	return from_candid_variant_n18(_uploadFile, _downloadFile, value);
-}
-function from_candid_opt_n21(_uploadFile, _downloadFile, value) {
-	return value.length === 0 ? null : value[0];
-}
-function from_candid_opt_n6(_uploadFile, _downloadFile, value) {
-	return value.length === 0 ? null : from_candid_Entry_n7(_uploadFile, _downloadFile, value[0]);
-}
-function from_candid_record_n12(_uploadFile, _downloadFile, value) {
-	return {
-		hasMore: value.hasMore,
-		rows: from_candid_vec_n13(_uploadFile, _downloadFile, value.rows)
-	};
-}
-function from_candid_record_n16(_uploadFile, _downloadFile, value) {
-	return {
-		value: from_candid_Value_n17(_uploadFile, _downloadFile, value.value),
-		name: value.name
-	};
-}
-function from_candid_record_n8(_uploadFile, _downloadFile, value) {
-	return {
-		id: value.id,
-		transactionType: from_candid_TransactionType_n9(_uploadFile, _downloadFile, value.transactionType),
-		createdAt: value.createdAt,
-		description: value.description,
-		sheetId: value.sheetId,
-		amount: value.amount
-	};
-}
-function from_candid_variant_n18(_uploadFile, _downloadFile, value) {
-	return "int" in value ? {
-		__kind__: "int",
-		int: value.int
-	} : "nat" in value ? {
-		__kind__: "nat",
-		nat: value.nat
-	} : "float" in value ? {
-		__kind__: "float",
-		float: value.float
-	} : "bool" in value ? {
-		__kind__: "bool",
-		bool: value.bool
-	} : "null" in value ? {
-		__kind__: "null",
-		null: value.null
-	} : "text" in value ? {
-		__kind__: "text",
-		text: value.text
-	} : value;
-}
-function from_candid_variant_n2(_uploadFile, _downloadFile, value) {
-	return "ok" in value ? {
-		__kind__: "ok",
-		ok: value.ok
-	} : "err" in value ? {
-		__kind__: "err",
-		err: from_candid_Error_n3(_uploadFile, _downloadFile, value.err)
-	} : value;
-}
-function from_candid_variant_n4(_uploadFile, _downloadFile, value) {
-	return "FrontendOriginsNotConfigured" in value ? {
-		__kind__: "FrontendOriginsNotConfigured",
-		FrontendOriginsNotConfigured: value.FrontendOriginsNotConfigured
-	} : "MixedSsoSources" in value ? {
-		__kind__: "MixedSsoSources",
-		MixedSsoSources: value.MixedSsoSources
-	} : "Stale" in value ? {
-		__kind__: "Stale",
-		Stale: value.Stale
-	} : "MalformedCandid" in value ? {
-		__kind__: "MalformedCandid",
-		MalformedCandid: value.MalformedCandid
-	} : "AmbiguousAttribute" in value ? {
-		__kind__: "AmbiguousAttribute",
-		AmbiguousAttribute: value.AmbiguousAttribute
-	} : "NoAttributes" in value ? {
-		__kind__: "NoAttributes",
-		NoAttributes: value.NoAttributes
-	} : "UnknownNonce" in value ? {
-		__kind__: "UnknownNonce",
-		UnknownNonce: value.UnknownNonce
-	} : "UntrustedSsoSource" in value ? {
-		__kind__: "UntrustedSsoSource",
-		UntrustedSsoSource: value.UntrustedSsoSource
-	} : "MissingField" in value ? {
-		__kind__: "MissingField",
-		MissingField: value.MissingField
-	} : "FrontendOriginMismatch" in value ? {
-		__kind__: "FrontendOriginMismatch",
-		FrontendOriginMismatch: value.FrontendOriginMismatch
-	} : value;
-}
-function from_candid_vec_n13(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_vec_n14(_uploadFile, _downloadFile, x));
-}
-function from_candid_vec_n14(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_Cell_n15(_uploadFile, _downloadFile, x));
-}
-function from_candid_vec_n20(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_Entry_n7(_uploadFile, _downloadFile, x));
-}
-function to_candid_TransactionType_n5(_uploadFile, _downloadFile, value) {
-	return value == "moneyIn" ? { moneyIn: null } : value == "moneyOut" ? { moneyOut: null } : value;
-}
-function to_candid_UserRole_n10(_uploadFile, _downloadFile, value) {
-	return value == "admin" ? { admin: null } : value == "user" ? { user: null } : value == "guest" ? { guest: null } : value;
-}
-function createActor(canisterId, _uploadFile, _downloadFile, options = {}) {
-	const agent = options.agent || HttpAgent.createSync({ ...options.agentOptions });
-	if (options.agent && options.agentOptions) console.warn("Detected both agent and agentOptions passed to createActor. Ignoring agentOptions and proceeding with the provided agent.");
-	return new Backend(Actor.createActor(idlFactory, {
-		agent,
-		canisterId,
-		...options.actorOptions
-	}), _uploadFile, _downloadFile, options.processError);
-}
-//#endregion
-//#region src/hooks/useSheets.ts
-var SHEETS_KEY$1 = ["sheets"];
-function useSheets() {
-	const { actor, isFetching } = useActor(createActor);
-	return useQuery({
-		queryKey: SHEETS_KEY$1,
-		queryFn: async () => {
-			if (!actor) return [];
-			return [...await actor.listSheets()].sort((a, b) => {
-				if (a.date !== b.date) return a.date < b.date ? 1 : -1;
-				return a.createdAt < b.createdAt ? 1 : -1;
-			});
-		},
-		enabled: !!actor && !isFetching
-	});
-}
-function useCreateSheet() {
-	const { actor } = useActor(createActor);
-	const queryClient = useQueryClient();
-	return useMutation({
-		mutationFn: async (input) => {
-			if (!actor) throw new Error("Backend is not ready");
-			return actor.createSheet(input.name, input.date);
-		},
-		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: SHEETS_KEY$1 });
-		}
-	});
-}
-function useUpdateSheet() {
-	const { actor } = useActor(createActor);
-	const queryClient = useQueryClient();
-	return useMutation({
-		mutationFn: async (input) => {
-			if (!actor) throw new Error("Backend is not ready");
-			return actor.updateSheet(input.id, input.name, input.date);
-		},
-		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: SHEETS_KEY$1 });
-		}
-	});
-}
 //#endregion
 //#region src/lib/format.ts
 var MALAYALAM_MONTHS = [
@@ -52585,20 +53047,11 @@ function SheetCard({ sheet, index }) {
 	});
 }
 //#endregion
-//#region src/components/ui/skeleton.tsx
-function Skeleton({ className, ...props }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		"data-slot": "skeleton",
-		className: cn("bg-accent animate-pulse rounded-md", className),
-		...props
-	});
-}
-//#endregion
 //#region src/pages/HomePage.tsx
-var SKELETON_IDS$1 = Array.from({ length: 3 }, (_, i) => `sheet-skeleton-${i}`);
 function HomePage() {
 	const navigate = useNavigate();
-	const { data: sheets, isLoading, isError, refetch } = useSheets();
+	const { data: sheets } = useSheets();
+	const online = useOnlineStatus();
 	const [dialogOpen, setDialogOpen] = (0, import_react.useState)(false);
 	const hasSheets = !!sheets && sheets.length > 0;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AppShell, { children: [
@@ -52623,33 +53076,7 @@ function HomePage() {
 						})]
 					})
 				}),
-				isLoading && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					"data-ocid": "home.loading_state",
-					className: "space-y-4",
-					children: SKELETON_IDS$1.map((id) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Skeleton, { className: "h-36 w-full rounded-2xl" }, id))
-				}),
-				isError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-ocid": "home.error_state",
-					className: "rounded-2xl bg-card p-6 text-center shadow-subtle",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-lg font-medium text-foreground",
-							children: "ഷീറ്റുകൾ ലോഡ് ചെയ്യാനായില്ല"
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "mt-1 text-sm text-muted-foreground",
-							children: "Could not load your sheets."
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button$1, {
-							type: "button",
-							"data-ocid": "home.retry_button",
-							onClick: () => void refetch(),
-							className: "mt-4 h-12 rounded-full bg-primary px-6 text-base font-semibold text-primary-foreground",
-							children: "വീണ്ടും ശ്രമിക്കുക / Retry"
-						})
-					]
-				}),
-				!isLoading && !isError && !hasSheets && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				!hasSheets && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					"data-ocid": "home.empty_state",
 					className: "flex flex-col items-center rounded-3xl bg-card px-6 py-12 text-center shadow-subtle",
 					children: [
@@ -52670,7 +53097,11 @@ function HomePage() {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "mt-3 max-w-xs text-base leading-relaxed text-muted-foreground",
-							children: "ഇന്നത്തെ വരവും ചെലവും ഒരുമിച്ച് കുറിക്കാം."
+							children: online ? "ഇന്നത്തെ വരവും ചെലവും ഒരുമിച്ച് കുറിക്കാം." : "ഈ ഫോണിൽ ഇതുവരെ ഷീറ്റുകൾ ലോഡ് ചെയ്തിട്ടില്ല. ഇന്റർനെറ്റ് വന്നാൽ നിങ്ങളുടെ ഷീറ്റുകൾ ഇവിടെ കാണാം."
+						}),
+						!online && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-1 max-w-xs text-sm leading-relaxed text-muted-foreground",
+							children: "No sheets have been loaded on this phone yet. They will appear here once you are back online."
 						})
 					]
 				}),
@@ -52871,62 +53302,52 @@ function EditSheetDialog({ open, onOpenChange, sheetId, initialName, initialDate
 }
 //#endregion
 //#region src/hooks/useEntries.ts
-var SHEETS_KEY = ["sheets"];
-function entriesKey(sheetId) {
-	return ["entries", sheetId.toString()];
-}
+var EMPTY = [];
+/** Live view of a sheet's entries from the local snapshot. */
 function useEntries(sheetId) {
-	const { actor, isFetching } = useActor(createActor);
-	return useQuery({
-		queryKey: entriesKey(sheetId ?? 0n),
-		queryFn: async () => {
-			if (!actor || sheetId === void 0) return [];
-			return [...await actor.listEntries(sheetId)].sort((a, b) => a.createdAt < b.createdAt ? 1 : -1);
-		},
-		enabled: !!actor && !isFetching && sheetId !== void 0
-	});
+	const principal = usePrincipal();
+	return {
+		data: (0, import_react.useSyncExternalStore)((0, import_react.useCallback)((listener) => principal ? subscribe$1(principal, listener) : () => void 0, [principal]), () => principal && sheetId !== void 0 ? getEntries(principal, sheetId) : EMPTY, () => EMPTY),
+		isLoading: false,
+		isError: false,
+		refetch: () => void 0
+	};
 }
 function useAddEntry() {
-	const { actor } = useActor(createActor);
-	const queryClient = useQueryClient();
-	return useMutation({
-		mutationFn: async (input) => {
-			if (!actor) throw new Error("Backend is not ready");
-			return actor.addEntry(input.sheetId, input.description, input.transactionType, input.amount);
-		},
-		onSuccess: (_data, input) => {
-			queryClient.invalidateQueries({ queryKey: entriesKey(input.sheetId) });
-			queryClient.invalidateQueries({ queryKey: SHEETS_KEY });
+	const principal = usePrincipal();
+	return {
+		isPending: false,
+		isError: false,
+		mutate: (input, options) => {
+			if (!principal) return;
+			const entry = addEntryLocal(principal, input);
+			options?.onSuccess?.(entry);
 		}
-	});
+	};
 }
 function useUpdateEntry() {
-	const { actor } = useActor(createActor);
-	const queryClient = useQueryClient();
-	return useMutation({
-		mutationFn: async (input) => {
-			if (!actor) throw new Error("Backend is not ready");
-			return actor.updateEntry(input.entryId, input.description, input.transactionType, input.amount);
-		},
-		onSuccess: (_data, input) => {
-			queryClient.invalidateQueries({ queryKey: entriesKey(input.sheetId) });
-			queryClient.invalidateQueries({ queryKey: SHEETS_KEY });
+	const principal = usePrincipal();
+	return {
+		isPending: false,
+		isError: false,
+		mutate: (input, options) => {
+			if (!principal) return;
+			updateEntryLocal(principal, input);
+			options?.onSuccess?.();
 		}
-	});
+	};
 }
 function useDeleteEntry() {
-	const { actor } = useActor(createActor);
-	const queryClient = useQueryClient();
-	return useMutation({
-		mutationFn: async (input) => {
-			if (!actor) throw new Error("Backend is not ready");
-			return actor.deleteEntry(input.entryId);
-		},
-		onSuccess: (_data, input) => {
-			queryClient.invalidateQueries({ queryKey: entriesKey(input.sheetId) });
-			queryClient.invalidateQueries({ queryKey: SHEETS_KEY });
+	const principal = usePrincipal();
+	return {
+		isPending: false,
+		isError: false,
+		mutate: (input, options) => {
+			if (!principal) return;
+			deleteEntryLocal(principal, input);
+			options?.onSuccess?.();
 		}
-	});
+	};
 }
 //#endregion
 //#region src/components/EntryForm.tsx
@@ -53732,7 +54153,6 @@ function SummaryBar({ totalIn, totalOut, balance }) {
 }
 //#endregion
 //#region src/pages/SheetPage.tsx
-var SKELETON_IDS = Array.from({ length: 3 }, (_, i) => `entry-skeleton-${i}`);
 function SheetPage() {
 	const { id } = useParams({ from: "/sheet/$id" });
 	const sheetId = (0, import_react.useMemo)(() => {
@@ -53742,8 +54162,8 @@ function SheetPage() {
 			return;
 		}
 	}, [id]);
-	const { data: sheets, isLoading: sheetsLoading } = useSheets();
-	const { data: entries, isLoading: entriesLoading, isError: entriesError, refetch } = useEntries(sheetId);
+	const { data: sheets } = useSheets();
+	const { data: entries } = useEntries(sheetId);
 	const [editOpen, setEditOpen] = (0, import_react.useState)(false);
 	const sheet = sheets?.find((item) => item.id === sheetId);
 	const totals = (0, import_react.useMemo)(() => {
@@ -53771,8 +54191,7 @@ function SheetPage() {
 					className: "size-5"
 				}), "ഹോം / Home"]
 			}),
-			sheetsLoading && !sheet && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Skeleton, { className: "h-24 w-full rounded-3xl" }),
-			!sheetsLoading && !sheet && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			!sheet && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				"data-ocid": "sheet.not_found_state",
 				className: "rounded-3xl bg-card p-8 text-center shadow-subtle",
 				children: [
@@ -53831,33 +54250,7 @@ function SheetPage() {
 							children: "Entries"
 						})]
 					}),
-					entriesLoading && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						"data-ocid": "entry.loading_state",
-						className: "space-y-3",
-						children: SKELETON_IDS.map((key) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Skeleton, { className: "h-20 w-full rounded-2xl" }, key))
-					}),
-					entriesError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						"data-ocid": "entry.list_error_state",
-						className: "rounded-2xl bg-card p-6 text-center shadow-subtle",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-lg font-medium text-foreground",
-								children: "ഇടപാടുകൾ ലോഡ് ചെയ്യാനായില്ല"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "mt-1 text-sm text-muted-foreground",
-								children: "Could not load entries."
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button$1, {
-								type: "button",
-								"data-ocid": "entry.retry_button",
-								onClick: () => void refetch(),
-								className: "mt-4 h-12 rounded-full bg-primary px-6 text-base font-semibold text-primary-foreground",
-								children: "വീണ്ടും ശ്രമിക്കുക / Retry"
-							})
-						]
-					}),
-					!entriesLoading && !entriesError && !hasEntries && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					!hasEntries && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						"data-ocid": "entry.empty_state",
 						className: "flex flex-col items-center rounded-3xl bg-card px-6 py-10 text-center shadow-subtle",
 						children: [
@@ -53886,7 +54279,7 @@ function SheetPage() {
 							})
 						]
 					}),
-					!entriesLoading && !entriesError && hasEntries && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EntryList, {
+					hasEntries && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EntryList, {
 						sheetId: sheet.id,
 						entries
 					})
@@ -53935,6 +54328,9 @@ BigInt.prototype.toJSON = function() {
 	return this.toString();
 };
 var queryClient = new QueryClient();
+if ("serviceWorker" in navigator) window.addEventListener("load", () => {
+	navigator.serviceWorker.register("/sw.js").catch(() => void 0);
+});
 import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(QueryClientProvider, {
 	client: queryClient,
 	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InternetIdentityProvider, {

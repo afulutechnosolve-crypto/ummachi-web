@@ -4,15 +4,12 @@ import { EntryForm } from "@/components/EntryForm";
 import { EntryList } from "@/components/EntryList";
 import { SummaryBar } from "@/components/SummaryBar";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useEntries } from "@/hooks/useEntries";
 import { useSheets } from "@/hooks/useSheets";
 import { formatSheetDate } from "@/lib/format";
 import { Link, useParams } from "@tanstack/react-router";
 import { ArrowLeft, NotebookPen, Pencil } from "lucide-react";
 import { useMemo, useState } from "react";
-
-const SKELETON_IDS = Array.from({ length: 3 }, (_, i) => `entry-skeleton-${i}`);
 
 export default function SheetPage() {
   const { id } = useParams({ from: "/sheet/$id" });
@@ -24,13 +21,8 @@ export default function SheetPage() {
     }
   }, [id]);
 
-  const { data: sheets, isLoading: sheetsLoading } = useSheets();
-  const {
-    data: entries,
-    isLoading: entriesLoading,
-    isError: entriesError,
-    refetch,
-  } = useEntries(sheetId);
+  const { data: sheets } = useSheets();
+  const { data: entries } = useEntries(sheetId);
 
   const [editOpen, setEditOpen] = useState(false);
 
@@ -60,11 +52,7 @@ export default function SheetPage() {
           ഹോം / Home
         </Link>
 
-        {sheetsLoading && !sheet && (
-          <Skeleton className="h-24 w-full rounded-3xl" />
-        )}
-
-        {!sheetsLoading && !sheet && (
+        {!sheet && (
           <div
             data-ocid="sheet.not_found_state"
             className="rounded-3xl bg-card p-8 text-center shadow-subtle"
@@ -120,37 +108,7 @@ export default function SheetPage() {
                 </span>
               </h3>
 
-              {entriesLoading && (
-                <div data-ocid="entry.loading_state" className="space-y-3">
-                  {SKELETON_IDS.map((key) => (
-                    <Skeleton key={key} className="h-20 w-full rounded-2xl" />
-                  ))}
-                </div>
-              )}
-
-              {entriesError && (
-                <div
-                  data-ocid="entry.list_error_state"
-                  className="rounded-2xl bg-card p-6 text-center shadow-subtle"
-                >
-                  <p className="text-lg font-medium text-foreground">
-                    ഇടപാടുകൾ ലോഡ് ചെയ്യാനായില്ല
-                  </p>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    Could not load entries.
-                  </p>
-                  <Button
-                    type="button"
-                    data-ocid="entry.retry_button"
-                    onClick={() => void refetch()}
-                    className="mt-4 h-12 rounded-full bg-primary px-6 text-base font-semibold text-primary-foreground"
-                  >
-                    വീണ്ടും ശ്രമിക്കുക / Retry
-                  </Button>
-                </div>
-              )}
-
-              {!entriesLoading && !entriesError && !hasEntries && (
+              {!hasEntries && (
                 <div
                   data-ocid="entry.empty_state"
                   className="flex flex-col items-center rounded-3xl bg-card px-6 py-10 text-center shadow-subtle"
@@ -175,9 +133,7 @@ export default function SheetPage() {
                 </div>
               )}
 
-              {!entriesLoading && !entriesError && hasEntries && (
-                <EntryList sheetId={sheet.id} entries={entries} />
-              )}
+              {hasEntries && <EntryList sheetId={sheet.id} entries={entries} />}
             </div>
 
             <EditSheetDialog

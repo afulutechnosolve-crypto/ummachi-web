@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T02:43:55.861Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Offline Test 1 ഡിസംബർ 2026 വരവ് / IN ₹0…\" in \"Offline Test\"",
+        "target": {
+          "role": "link",
+          "name": "Offline Test 1 ഡിസംബർ 2026 വരവ് / IN ₹0 ചെലവ് / OUT ₹0 ബാക്കി / BALANCE ₹0",
+          "within": "Offline Test"
+        }
+      },
+      {
+        "name": "type",
+        "summary": "type \"Vegetables\" into textbox \"ഇനം / വിവരണം Item / Description\"",
+        "target": {
+          "role": "textbox",
+          "name": "ഇനം / വിവരണം Item / Description",
+          "placeholder": "പച്ചക്കറി, പാൽ, ലഭിച്ച പണം…"
+        },
+        "value": "Vegetables"
+      },
+      {
+        "name": "type",
+        "summary": "type \"250\" into spinbutton \"തുക Amount\"",
+        "target": {
+          "role": "spinbutton",
+          "name": "തുക Amount",
+          "placeholder": "0"
+        },
+        "value": "250"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"ചേർക്കുക Add\"",
+        "target": {
+          "role": "button",
+          "name": "ചേർക്കുക Add"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "create-sheet-and-entry.e2e.ts::create-sheet-and-entry",
+      "targetId": "web",
+      "instructionDigest": "b21f9a3d65af2bcdffcae57ebce1ddc695d1e2ca5e4dd027e3b8ec02e0e8eeec",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Opened the \"Offline Test\" sheet, typed \"Vegetables\" as description, 250 as amount with Money Out selected, and pressed Add. The entry now lists as \"Vegetables ചെലവ് / Money Out −₹250\"; Payment Out ₹250, Net Balance -₹250.",
+    "startPath": "/",
+    "endPath": "/sheet/0",
+    "endAnchors": [
+      {
+        "role": "status",
+        "name": "1 മാറ്റം അയയ്ക്കാൻ ബാക്കിയുണ്ട്… Saving 1 change to the server now."
+      },
+      {
+        "text": "1 മാറ്റം അയയ്ക്കാൻ ബാക്കിയുണ്ട്…"
+      },
+      {
+        "text": "Saving 1 change to the server now."
+      },
+      {
+        "role": "link",
+        "name": "ഹോം / Home"
+      },
+      {
+        "text": "തിരുത്തുക"
+      },
+      {
+        "role": "heading",
+        "name": "പുതിയ ഇടപാട്Add Entry"
+      },
+      {
+        "text": "Item / Description"
+      },
+      {
+        "role": "textbox",
+        "name": "ഇനം / വിവരണം Item / Description",
+        "placeholder": "പച്ചക്കറി, പാൽ, ലഭിച്ച പണം…"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "status",
+        "name": "എല്ലാം സേവ് ചെയ്തു · All changes saved"
+      },
+      {
+        "text": "എല്ലാം സേവ് ചെയ്തു · All changes saved"
+      },
+      {
+        "role": "heading",
+        "name": "സ്വാഗതം, ഉമ്മച്ചി! 👋"
+      },
+      {
+        "text": "Welcome, Ummachi"
+      },
+      {
+        "role": "heading",
+        "name": "എന്റെ ഷീറ്റുകൾMy Sheets"
+      },
+      {
+        "text": "വരവ് / IN"
+      },
+      {
+        "text": "ചെലവ് / OUT"
+      },
+      {
+        "text": "ബാക്കി / BALANCE"
+      }
+    ],
+    "endWaitMs": 10808,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

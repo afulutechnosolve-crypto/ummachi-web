@@ -1,3 +1,4 @@
+import { clearPrincipal, rememberPrincipal } from "@/lib/offlineStore";
 import { useInternetIdentity } from "@caffeineai/core-infrastructure";
 import {
   QueryClient,
@@ -28,6 +29,7 @@ export function SignInButton({ className }: { className?: string }) {
           if (authenticated) {
             void queryClient.cancelQueries();
             queryClient.clear();
+            clearPrincipal();
             clear();
           } else {
             // Keep the popup inside the user's activation frame: no await before login.
@@ -72,6 +74,13 @@ export function RequireSignIn({
     identity && !identity.getPrincipal().isAnonymous()
       ? identity.getPrincipal().toText()
       : undefined;
+
+  // Remember who is signed in so the app can reopen offline without a network
+  // sign-in. The AuthClient restores the session from IndexedDB on its own.
+  useEffect(() => {
+    if (principal) rememberPrincipal(principal);
+  }, [principal]);
+
   if (isInitializing || isLoggingIn) {
     return (
       <output data-ocid="auth.loading_state">Loading your session…</output>

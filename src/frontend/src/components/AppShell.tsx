@@ -1,7 +1,11 @@
 import { SignInButton } from "@/components/InternetIdentity";
+import { OfflineBanner } from "@/components/OfflineBanner";
+import { useSyncDriver } from "@/hooks/useSyncDriver";
 import type { ReactNode } from "react";
 
 export function AppShell({ children }: { children: ReactNode }) {
+  useSyncDriver();
+
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <header className="sticky top-0 z-20 border-b border-border bg-card shadow-subtle">
@@ -16,6 +20,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
           <SignInButton className="shrink-0 rounded-full border border-border bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition-smooth hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-60" />
         </div>
+        <OfflineBanner />
       </header>
 
       <main className="bg-warm-glow flex-1">

@@ -2,17 +2,16 @@ import { AppShell } from "@/components/AppShell";
 import { CreateSheetDialog } from "@/components/CreateSheetDialog";
 import { SheetCard } from "@/components/SheetCard";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import { useSheets } from "@/hooks/useSheets";
 import { useNavigate } from "@tanstack/react-router";
 import { BookOpen, Plus } from "lucide-react";
 import { useState } from "react";
 
-const SKELETON_IDS = Array.from({ length: 3 }, (_, i) => `sheet-skeleton-${i}`);
-
 export default function HomePage() {
   const navigate = useNavigate();
-  const { data: sheets, isLoading, isError, refetch } = useSheets();
+  const { data: sheets } = useSheets();
+  const online = useOnlineStatus();
   const [dialogOpen, setDialogOpen] = useState(false);
 
   const hasSheets = !!sheets && sheets.length > 0;
@@ -36,37 +35,7 @@ export default function HomePage() {
           </h3>
         </div>
 
-        {isLoading && (
-          <div data-ocid="home.loading_state" className="space-y-4">
-            {SKELETON_IDS.map((id) => (
-              <Skeleton key={id} className="h-36 w-full rounded-2xl" />
-            ))}
-          </div>
-        )}
-
-        {isError && (
-          <div
-            data-ocid="home.error_state"
-            className="rounded-2xl bg-card p-6 text-center shadow-subtle"
-          >
-            <p className="text-lg font-medium text-foreground">
-              ഷീറ്റുകൾ ലോഡ് ചെയ്യാനായില്ല
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Could not load your sheets.
-            </p>
-            <Button
-              type="button"
-              data-ocid="home.retry_button"
-              onClick={() => void refetch()}
-              className="mt-4 h-12 rounded-full bg-primary px-6 text-base font-semibold text-primary-foreground"
-            >
-              വീണ്ടും ശ്രമിക്കുക / Retry
-            </Button>
-          </div>
-        )}
-
-        {!isLoading && !isError && !hasSheets && (
+        {!hasSheets && (
           <div
             data-ocid="home.empty_state"
             className="flex flex-col items-center rounded-3xl bg-card px-6 py-12 text-center shadow-subtle"
@@ -81,8 +50,16 @@ export default function HomePage() {
               Let's start your first sheet
             </p>
             <p className="mt-3 max-w-xs text-base leading-relaxed text-muted-foreground">
-              ഇന്നത്തെ വരവും ചെലവും ഒരുമിച്ച് കുറിക്കാം.
+              {online
+                ? "ഇന്നത്തെ വരവും ചെലവും ഒരുമിച്ച് കുറിക്കാം."
+                : "ഈ ഫോണിൽ ഇതുവരെ ഷീറ്റുകൾ ലോഡ് ചെയ്തിട്ടില്ല. ഇന്റർനെറ്റ് വന്നാൽ നിങ്ങളുടെ ഷീറ്റുകൾ ഇവിടെ കാണാം."}
             </p>
+            {!online && (
+              <p className="mt-1 max-w-xs text-sm leading-relaxed text-muted-foreground">
+                No sheets have been loaded on this phone yet. They will appear
+                here once you are back online.
+              </p>
+            )}
           </div>
         )}
 

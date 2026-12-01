@@ -1,94 +1,96 @@
-import { type TransactionType, createActor } from "@/backend";
-import { useActor } from "@caffeineai/core-infrastructure";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { Entry, TransactionType } from "@/backend";
+import { usePrincipal } from "@/hooks/useSheets";
+import {
+  addEntryLocal,
+  deleteEntryLocal,
+  getEntries,
+  subscribe,
+  updateEntryLocal,
+} from "@/lib/syncQueue";
+import { useCallback, useSyncExternalStore } from "react";
 
-const SHEETS_KEY = ["sheets"] as const;
+const EMPTY: Entry[] = [];
 
-function entriesKey(sheetId: bigint) {
-  return ["entries", sheetId.toString()] as const;
-}
-
+/** Live view of a sheet's entries from the local snapshot. */
 export function useEntries(sheetId: bigint | undefined) {
-  const { actor, isFetching } = useActor(createActor);
-  return useQuery({
-    queryKey: entriesKey(sheetId ?? 0n),
-    queryFn: async () => {
-      if (!actor || sheetId === undefined) return [];
-      const entries = await actor.listEntries(sheetId);
-      return [...entries].sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
-    },
-    enabled: !!actor && !isFetching && sheetId !== undefined,
-  });
+  const principal = usePrincipal();
+
+  const data = useSyncExternalStore(
+    useCallback(
+      (listener: () => void) =>
+        principal ? subscribe(principal, listener) : () => undefined,
+      [principal],
+    ),
+    () =>
+      principal && sheetId !== undefined
+        ? getEntries(principal, sheetId)
+        : EMPTY,
+    () => EMPTY,
+  );
+
+  return {
+    data,
+    isLoading: false,
+    isError: false,
+    refetch: () => undefined,
+  };
 }
 
 export function useAddEntry() {
-  const { actor } = useActor(createActor);
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: async (input: {
-      sheetId: bigint;
-      description: string;
-      transactionType: TransactionType;
-      amount: bigint;
-    }) => {
-      if (!actor) throw new Error("Backend is not ready");
-      return actor.addEntry(
-        input.sheetId,
-        input.description,
-        input.transactionType,
-        input.amount,
-      );
+  const principal = usePrincipal();
+  return {
+    isPending: false,
+    isError: false,
+    mutate: (
+      input: {
+        sheetId: bigint;
+        description: string;
+        transactionType: TransactionType;
+        amount: bigint;
+      },
+      options?: { onSuccess?: (entry: Entry) => void; onError?: () => void },
+    ) => {
+      if (!principal) return;
+      const entry = addEntryLocal(principal, input);
+      options?.onSuccess?.(entry);
     },
-    onSuccess: (_data, input) => {
-      void queryClient.invalidateQueries({
-        queryKey: entriesKey(input.sheetId),
-      });
-      void queryClient.invalidateQueries({ queryKey: SHEETS_KEY });
-    },
-  });
+  };
 }
 
 export function useUpdateEntry() {
-  const { actor } = useActor(createActor);
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: async (input: {
-      sheetId: bigint;
-      entryId: bigint;
-      description: string;
-      transactionType: TransactionType;
-      amount: bigint;
-    }) => {
-      if (!actor) throw new Error("Backend is not ready");
-      return actor.updateEntry(
-        input.entryId,
-        input.description,
-        input.transactionType,
-        input.amount,
-      );
+  const principal = usePrincipal();
+  return {
+    isPending: false,
+    isError: false,
+    mutate: (
+      input: {
+        sheetId: bigint;
+        entryId: bigint;
+        description: string;
+        transactionType: TransactionType;
+        amount: bigint;
+      },
+      options?: { onSuccess?: () => void },
+    ) => {
+      if (!principal) return;
+      updateEntryLocal(principal, input);
+      options?.onSuccess?.();
     },
-    onSuccess: (_data, input) => {
-      void queryClient.invalidateQueries({
-        queryKey: entriesKey(input.sheetId),
-      });
-      void queryClient.invalidateQueries({ queryKey: SHEETS_KEY });
-    },
-  });
+  };
 }
 
 export function useDeleteEntry() {
-  const { actor } = useActor(createActor);
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: async (input: { sheetId: bigint; entryId: bigint }) => {
-      if (!actor) throw new Error("Backend is not ready");
-      return actor.deleteEntry(input.entryId);
+  const principal = usePrincipal();
+  return {
+    isPending: false,
+    isError: false,
+    mutate: (
+      input: { sheetId: bigint; entryId: bigint },
+      options?: { onSuccess?: () => void },
+    ) => {
+      if (!principal) return;
+      deleteEntryLocal(principal, input);
+      options?.onSuccess?.();
     },
-    onSuccess: (_data, input) => {
-      void queryClient.invalidateQueries({
-        queryKey: entriesKey(input.sheetId),
-      });
-      void queryClient.invalidateQueries({ queryKey: SHEETS_KEY });
-    },
-  });
+  };
 }

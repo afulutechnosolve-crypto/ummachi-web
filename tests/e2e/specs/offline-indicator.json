@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "offline-indicator",
+    "kind": "interactive",
+    "goal": "The app shows a friendly offline message when the connection drops",
+    "requirementIndexes": [
+      3,
+      8,
+      9
+    ],
+    "acceptanceCriteriaIndexes": [
+      5
+    ],
+    "steps": [
+      "Sign in",
+      "Press പുതിയ ഷീറ്റ്"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "ഉമ്മച്ചി"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "പേര്"
+      }
+    ]
+  }
+}

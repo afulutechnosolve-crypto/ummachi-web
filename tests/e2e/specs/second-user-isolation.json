@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "second-user-isolation",
+    "kind": "interactive",
+    "goal": "A second signed-in person sees none of the first person's saved sheets",
+    "requirementIndexes": [
+      4,
+      5,
+      6
+    ],
+    "acceptanceCriteriaIndexes": [
+      6
+    ],
+    "persona": "second-user",
+    "steps": [
+      "Sign in"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "ഉമ്മച്ചി"
+      },
+      {
+        "afterStep": 0,
+        "expectNoText": "Offline Test"
+      }
+    ]
+  }
+}

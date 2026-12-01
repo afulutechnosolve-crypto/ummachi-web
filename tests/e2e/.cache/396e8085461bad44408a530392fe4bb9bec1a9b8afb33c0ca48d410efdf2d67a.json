@@ -1,6 +1,6 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-01T01:52:58.867Z",
+  "createdAt": "2026-12-01T02:43:33.457Z",
   "payload": {
     "actions": [
       {
@@ -23,6 +23,27 @@
           "text": "തുടങ്ങുക",
           "within": "പുതിയ ഷീറ്റ്"
         }
+      },
+      {
+        "name": "tap",
+        "summary": "tap link \"ഹോം / Home\" (1 of 2)",
+        "target": {
+          "role": "link",
+          "name": "ഹോം / Home",
+          "position": {
+            "index": 0,
+            "of": 2
+          }
+        }
+      },
+      {
+        "name": "tap",
+        "summary": "tap link \"Grocery 1 ഡിസംബർ 2026 വരവ് / IN ₹0 ചെലവ…\" in \"Grocery\"",
+        "target": {
+          "role": "link",
+          "name": "Grocery 1 ഡിസംബർ 2026 വരവ് / IN ₹0 ചെലവ് / OUT ₹0 ബാക്കി / BALANCE ₹0",
+          "within": "Grocery"
+        }
       }
     ],
     "executor": {
@@ -41,7 +62,7 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Typed \"Grocery\" into the New Sheet name field and pressed Start. The app saved and navigated to /sheet/0, which shows the heading \"Grocery\" with date 1 ഡിസംബർ 2026 and the Add Entry form (Item, Money Out/Money In, Amount, Add).",
+    "summary": "Created a sheet named \"Grocery\" via New Sheet dialog and pressed Start. The sheet appears in My Sheets and opens at /sheet/0 with heading \"Grocery\", date 1 ഡിസംബർ 2026, and the Add Entry form (Money Out selected, Add disabled). No entry added.",
     "startPath": "/",
     "endPath": "/sheet/0",
     "endAnchors": [
@@ -105,7 +126,7 @@
         "text": "Close"
       }
     ],
-    "endWaitMs": 11236,
+    "endWaitMs": 10828,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",
