@@ -32,7 +32,7 @@ function storageKey(userId: string) {
 
 function toBase64(bytes: Uint8Array) {
   let binary = "";
-  bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+  for (const byte of bytes) binary += String.fromCharCode(byte);
   return btoa(binary);
 }
 
@@ -176,7 +176,6 @@ export function PinLockGate({ children }: { children: ReactNode }) {
           <p className="mt-2 text-sm text-muted-foreground">ഉമ്മച്ചി വെബ് തുറക്കാൻ 6 അക്ക PIN നൽകുക</p>
         </div>
         <input
-          autoFocus
           inputMode="numeric"
           autoComplete="one-time-code"
           pattern="[0-9]{6}"
@@ -187,8 +186,8 @@ export function PinLockGate({ children }: { children: ReactNode }) {
           className="h-14 w-full rounded-xl border border-input bg-background text-center text-2xl tracking-[0.6em] outline-none focus:ring-2 focus:ring-ring"
           required
         />
-        {error && <p role="alert" className="text-sm text-destructive">{error === "PIN" ? "PIN ശരിയല്ല. വീണ്ടും ശ്രമിക്കുക." : error}</p>}
-        <button disabled={checking || pin.length !== 6} className="h-12 w-full rounded-full bg-primary font-semibold text-primary-foreground disabled:opacity-50">
+        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+        <button type="submit" disabled={checking || pin.length !== 6} className="h-12 w-full rounded-full bg-primary font-semibold text-primary-foreground disabled:opacity-50">
           {checking ? "പരിശോധിക്കുന്നു…" : "തുറക്കുക"}
         </button>
       </form>
@@ -208,7 +207,7 @@ export function PinSettingsButton() {
 
   useEffect(() => {
     setVerified(!configured);
-  }, [configured, open]);
+  }, [configured]);
 
   const close = () => {
     setOpen(false);
@@ -223,14 +222,14 @@ export function PinSettingsButton() {
     <>
       <button
         type="button"
-        onClick={() => { setOpen(true); setMessage(null); }}
+        onClick={() => { setVerified(!configured); setOpen(true); setMessage(null); }}
         className="shrink-0 rounded-full border border-border bg-secondary px-3 py-2 text-sm font-medium text-secondary-foreground hover:bg-muted"
       >
         {configured ? "PIN ക്രമീകരണം" : "PIN സജ്ജമാക്കുക"}
       </button>
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-5 py-6" role="presentation">
-          <section role="dialog" aria-modal="true" aria-labelledby="pin-settings-title" className="w-full max-w-sm space-y-4 rounded-3xl bg-card p-6 shadow-elevated">
+          <dialog open aria-labelledby="pin-settings-title" className="w-full max-w-sm space-y-4 rounded-3xl bg-card p-6 shadow-elevated">
             <div>
               <h2 id="pin-settings-title" className="font-display text-xl font-semibold">PIN ക്രമീകരണം</h2>
               <p className="mt-1 text-sm text-muted-foreground">ഈ ബ്രൗസറിൽ മാത്രം പ്രവർത്തിക്കുന്ന അധിക ലോക്കാണ്. Google പ്രവേശനത്തിന് പകരമല്ല.</p>
@@ -244,9 +243,9 @@ export function PinSettingsButton() {
                 if (!valid) setMessage("നിലവിലെ PIN ശരിയല്ല.");
                 setBusy(false);
               }} className="space-y-3">
-                <label className="block text-sm font-medium">നിലവിലെ PIN</label>
-                <input inputMode="numeric" maxLength={6} value={currentPin} onChange={(event) => setCurrentPin(event.target.value.replace(/\D/g, "").slice(0, 6))} className="h-12 w-full rounded-xl border border-input bg-background px-4 text-center text-xl tracking-widest" />
-                <button disabled={busy || currentPin.length !== 6} className="h-11 w-full rounded-full bg-primary text-primary-foreground disabled:opacity-50">{busy ? "പരിശോധിക്കുന്നു…" : "തുടരുക"}</button>
+                <label htmlFor="current-pin" className="block text-sm font-medium">നിലവിലെ PIN</label>
+                <input id="current-pin" inputMode="numeric" maxLength={6} value={currentPin} onChange={(event) => setCurrentPin(event.target.value.replace(/\D/g, "").slice(0, 6))} className="h-12 w-full rounded-xl border border-input bg-background px-4 text-center text-xl tracking-widest" />
+                <button type="submit" disabled={busy || currentPin.length !== 6} className="h-11 w-full rounded-full bg-primary text-primary-foreground disabled:opacity-50">{busy ? "പരിശോധിക്കുന്നു…" : "തുടരുക"}</button>
               </form>
             )}
             {verified && (
@@ -268,23 +267,23 @@ export function PinSettingsButton() {
                   setBusy(false);
                 }
               }} className="space-y-3">
-                <label className="block text-sm font-medium">പുതിയ 6 അക്ക PIN</label>
-                <input inputMode="numeric" maxLength={6} value={newPin} onChange={(event) => setNewPin(event.target.value.replace(/\D/g, "").slice(0, 6))} className="h-12 w-full rounded-xl border border-input bg-background px-4 text-center text-xl tracking-widest" />
-                <label className="block text-sm font-medium">PIN വീണ്ടും നൽകുക</label>
-                <input inputMode="numeric" maxLength={6} value={confirmPin} onChange={(event) => setConfirmPin(event.target.value.replace(/\D/g, "").slice(0, 6))} className="h-12 w-full rounded-xl border border-input bg-background px-4 text-center text-xl tracking-widest" />
-                <button disabled={busy || newPin.length !== 6 || confirmPin.length !== 6} className="h-11 w-full rounded-full bg-primary text-primary-foreground disabled:opacity-50">{busy ? "സേവ് ചെയ്യുന്നു…" : "PIN സേവ് ചെയ്യുക"}</button>
+                <label htmlFor="new-pin" className="block text-sm font-medium">പുതിയ 6 അക്ക PIN</label>
+                <input id="new-pin" inputMode="numeric" maxLength={6} value={newPin} onChange={(event) => setNewPin(event.target.value.replace(/\D/g, "").slice(0, 6))} className="h-12 w-full rounded-xl border border-input bg-background px-4 text-center text-xl tracking-widest" />
+                <label htmlFor="confirm-pin" className="block text-sm font-medium">PIN വീണ്ടും നൽകുക</label>
+                <input id="confirm-pin" inputMode="numeric" maxLength={6} value={confirmPin} onChange={(event) => setConfirmPin(event.target.value.replace(/\D/g, "").slice(0, 6))} className="h-12 w-full rounded-xl border border-input bg-background px-4 text-center text-xl tracking-widest" />
+                <button type="submit" disabled={busy || newPin.length !== 6 || confirmPin.length !== 6} className="h-11 w-full rounded-full bg-primary text-primary-foreground disabled:opacity-50">{busy ? "സേവ് ചെയ്യുന്നു…" : "PIN സേവ് ചെയ്യുക"}</button>
               </form>
             )}
             {configured && verified && (
               <button type="button" onClick={() => { removePin(); close(); }} className="h-11 w-full rounded-full border border-destructive/40 text-destructive">PIN നീക്കുക</button>
             )}
-            {message && <p role="status" className="text-sm text-muted-foreground">{message}</p>}
+            {message && <output className="block text-sm text-muted-foreground">{message}</output>}
             {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
             <div className="flex gap-2">
               {configured && verified && <button type="button" onClick={() => { lock(); close(); }} className="h-11 flex-1 rounded-full bg-secondary">ഇപ്പോൾ ലോക്ക് ചെയ്യുക</button>}
               <button type="button" onClick={close} className="h-11 flex-1 rounded-full border border-border">അടയ്ക്കുക</button>
             </div>
-          </section>
+          </dialog>
         </div>
       )}
     </>
