@@ -126,6 +126,7 @@ export function getStoredSession(): SupabaseSession | null {
 
 export async function refreshSession(): Promise<SupabaseSession | null> {
   if (!currentSession?.refresh_token) return null;
+  if (currentSession.expires_at > Math.floor(Date.now() / 1000) + 60) return currentSession;
   if (refreshInFlight) return refreshInFlight;
 
   refreshInFlight = (async () => {
