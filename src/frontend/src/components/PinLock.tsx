@@ -195,7 +195,7 @@ export function PinLockGate({ children }: { children: ReactNode }) {
 }
 
 export function PinSettingsButton() {
-  const { configured, locked, lock, verify, savePin, removePin, error, clearError } = usePinLock();
+  const { configured, lock, verify, savePin, removePin, error, clearError } = usePinLock();
   const [open, setOpen] = useState(false);
   const [currentPin, setCurrentPin] = useState("");
   const [newPin, setNewPin] = useState("");
@@ -231,7 +231,7 @@ export function PinSettingsButton() {
           <section role="dialog" aria-modal="true" aria-labelledby="pin-settings-title" className="w-full max-w-sm space-y-4 rounded-3xl bg-card p-6 shadow-elevated">
             <div>
               <h2 id="pin-settings-title" className="font-display text-xl font-semibold">PIN ക്രമീകരണം</h2>
-              <p className="mt-1 text-sm text-muted-foreground">ഈ ഉപകരണത്തിൽ ആപ്പ് തുറക്കാൻ ഉപയോഗിക്കുന്ന PIN</p>
+              <p className="mt-1 text-sm text-muted-foreground">ഈ ബ്രൗസറിൽ മാത്രം പ്രവർത്തിക്കുന്ന അധിക ലോക്കാണ്. Google പ്രവേശനത്തിന് പകരമല്ല.</p>
             </div>
             {configured && !verified && (
               <form onSubmit={async (event) => {
