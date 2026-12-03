@@ -96,6 +96,8 @@ export function PinLockProvider({ children }: { children: ReactNode }) {
       if (valid) {
         setLocked(false);
         setError(null);
+      } else {
+        setError("PIN ശരിയല്ല. വീണ്ടും ശ്രമിക്കുക.");
       }
       return valid;
     } catch {
