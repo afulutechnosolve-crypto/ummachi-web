@@ -17,10 +17,12 @@ export type Database = {
       entries: {
         Row: {
           amount: number
+          app_id: number
           created_at: string
           description: string
           entry_date: string
           id: string
+          sheet_app_id: number
           sheet_id: string
           transaction_type: string
           updated_at: string
@@ -29,10 +31,12 @@ export type Database = {
         ComputedFields: never
         Insert: {
           amount: number
+          app_id?: number
           created_at?: string
           description: string
           entry_date?: string
           id?: string
+          sheet_app_id: number
           sheet_id: string
           transaction_type: string
           updated_at?: string
@@ -40,10 +44,12 @@ export type Database = {
         }
         Update: {
           amount?: number
+          app_id?: number
           created_at?: string
           description?: string
           entry_date?: string
           id?: string
+          sheet_app_id?: number
           sheet_id?: string
           transaction_type?: string
           updated_at?: string
@@ -61,6 +67,7 @@ export type Database = {
       }
       sheet_attachments: {
         Row: {
+          app_id: number
           created_at: string
           display_name: string
           external_url: string | null
@@ -73,6 +80,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          app_id?: number
           created_at?: string
           display_name: string
           external_url?: string | null
@@ -84,6 +92,7 @@ export type Database = {
           user_id?: string
         }
         Update: {
+          app_id?: number
           created_at?: string
           display_name?: string
           external_url?: string | null
@@ -106,6 +115,7 @@ export type Database = {
       }
       sheet_groups: {
         Row: {
+          app_id: number
           created_at: string
           id: string
           name: string
@@ -114,6 +124,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          app_id?: number
           created_at?: string
           id?: string
           name: string
@@ -121,6 +132,7 @@ export type Database = {
           user_id?: string
         }
         Update: {
+          app_id?: number
           created_at?: string
           id?: string
           name?: string
@@ -131,6 +143,7 @@ export type Database = {
       }
       sheets: {
         Row: {
+          app_id: number
           created_at: string
           group_id: string | null
           id: string
@@ -144,6 +157,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          app_id?: number
           created_at?: string
           group_id?: string | null
           id?: string
@@ -156,6 +170,7 @@ export type Database = {
           user_id?: string
         }
         Update: {
+          app_id?: number
           created_at?: string
           group_id?: string | null
           id?: string
