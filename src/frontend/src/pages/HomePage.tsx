@@ -1,38 +1,56 @@
 import { AppShell } from "@/components/AppShell";
 import { CreateSheetDialog } from "@/components/CreateSheetDialog";
+import { DeleteSheetDialog } from "@/components/DeleteSheetDialog";
 import { SheetCard } from "@/components/SheetCard";
 import { Button } from "@/components/ui/button";
-import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import { useSheets } from "@/hooks/useSheets";
 import { useNavigate } from "@tanstack/react-router";
-import { BookOpen, Plus } from "lucide-react";
-import { useState } from "react";
+import { BookOpen, Plus, Trash2 } from "lucide-react";
+import { useMemo, useState } from "react";
+import type { SheetSummary } from "@/lib/ledger";
 
 export default function HomePage() {
   const navigate = useNavigate();
   const { data: sheets } = useSheets();
-  const online = useOnlineStatus();
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [deleting, setDeleting] = useState<SheetSummary | null>(null);
+  const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
 
-  const hasSheets = !!sheets && sheets.length > 0;
+  const sortedSheets = useMemo(
+    () =>
+      [...(sheets ?? [])].sort((a, b) =>
+        sortOrder === "newest"
+          ? b.date.localeCompare(a.date)
+          : a.date.localeCompare(b.date),
+      ),
+    [sheets, sortOrder],
+  );
+  const hasSheets = sortedSheets.length > 0;
 
   return (
     <AppShell>
       <section data-ocid="home.page" className="space-y-6">
         <div>
           <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground">
-            സ്വാഗതം, ഉമ്മച്ചി! 👋
+            സ്വാഗതം, ഉമ്മച്ചി!
           </h2>
-          <p className="mt-1 text-lg text-muted-foreground">Welcome, Ummachi</p>
         </div>
 
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <h3 className="font-display text-xl font-semibold text-foreground">
             എന്റെ ഷീറ്റുകൾ
-            <span className="ml-2 text-sm font-normal text-muted-foreground">
-              My Sheets
-            </span>
           </h3>
+          {hasSheets && (
+            <select
+              aria-label="ഷീറ്റുകൾ തീയതി പ്രകാരം ക്രമീകരിക്കുക"
+              value={sortOrder}
+              onChange={(event) => setSortOrder(event.target.value as "newest" | "oldest")}
+              className="h-10 rounded-xl border border-input bg-card px-3 text-sm text-foreground"
+            >
+              <option value="newest">പുതിയത് ആദ്യം</option>
+              <option value="oldest">പഴയത് ആദ്യം</option>
+            </select>
+          )}
         </div>
 
         {!hasSheets && (
@@ -46,28 +64,30 @@ export default function HomePage() {
             <h4 className="mt-5 font-display text-2xl font-semibold text-foreground">
               ഇനി ആദ്യത്തെ ഷീറ്റ് തുടങ്ങാം
             </h4>
-            <p className="mt-1 text-base text-muted-foreground">
-              Let's start your first sheet
-            </p>
             <p className="mt-3 max-w-xs text-base leading-relaxed text-muted-foreground">
-              {online
-                ? "ഇന്നത്തെ വരവും ചെലവും ഒരുമിച്ച് കുറിക്കാം."
-                : "ഈ ഫോണിൽ ഇതുവരെ ഷീറ്റുകൾ ലോഡ് ചെയ്തിട്ടില്ല. ഇന്റർനെറ്റ് വന്നാൽ നിങ്ങളുടെ ഷീറ്റുകൾ ഇവിടെ കാണാം."}
+              ഇന്നത്തെ വരവും ചെലവും ഒരുമിച്ച് കുറിക്കാം.
             </p>
-            {!online && (
-              <p className="mt-1 max-w-xs text-sm leading-relaxed text-muted-foreground">
-                No sheets have been loaded on this phone yet. They will appear
-                here once you are back online.
-              </p>
-            )}
           </div>
         )}
 
         {hasSheets && (
-          <ul data-ocid="home.list" className="space-y-4">
-            {sheets.map((sheet, index) => (
-              <li key={sheet.id.toString()}>
-                <SheetCard sheet={sheet} index={index} />
+          <ul data-ocid="home.list" className="space-y-3">
+            {sortedSheets.map((sheet, index) => (
+              <li key={sheet.id.toString()} className="flex items-start gap-2">
+                <div className="min-w-0 flex-1">
+                  <SheetCard sheet={sheet} index={index} />
+                </div>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  data-ocid={`sheet.delete_button.${index + 1}`}
+                  aria-label={`${sheet.name} ഇല്ലാതാക്കുക`}
+                  onClick={() => setDeleting(sheet)}
+                  className="mt-2 size-11 shrink-0 rounded-full text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                >
+                  <Trash2 aria-hidden="true" className="size-5" />
+                </Button>
               </li>
             ))}
           </ul>
@@ -84,9 +104,6 @@ export default function HomePage() {
           >
             <Plus aria-hidden="true" className="size-6" />
             <span className="ml-1">പുതിയ ഷീറ്റ്</span>
-            <span className="ml-2 text-sm font-normal opacity-90">
-              New Sheet
-            </span>
           </Button>
         </div>
       </div>
@@ -96,12 +113,10 @@ export default function HomePage() {
         onOpenChange={setDialogOpen}
         onCreated={(id) => {
           setDialogOpen(false);
-          void navigate({
-            to: "/sheet/$id",
-            params: { id: id.toString() },
-          });
+          void navigate({ to: "/sheet/$id", params: { id: id.toString() } });
         }}
       />
+      <DeleteSheetDialog sheet={deleting} onClose={() => setDeleting(null)} />
     </AppShell>
   );
 }

@@ -1,5 +1,5 @@
 import { SignInButton } from "@/components/InternetIdentity";
-import { OfflineBanner } from "@/components/OfflineBanner";
+import { PinSettingsButton } from "@/components/PinLock";
 import { useSyncDriver } from "@/hooks/useSyncDriver";
 import type { ReactNode } from "react";
 
@@ -14,13 +14,12 @@ export function AppShell({ children }: { children: ReactNode }) {
             <h1 className="truncate font-display text-2xl font-semibold tracking-tight text-foreground">
               ഉമ്മച്ചി വെബ്
             </h1>
-            <p className="text-sm font-medium text-muted-foreground">
-              Ummachi Web
-            </p>
           </div>
-          <SignInButton className="shrink-0 rounded-full border border-border bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition-smooth hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-60" />
+          <div className="flex shrink-0 items-center gap-2">
+            <PinSettingsButton />
+            <SignInButton className="rounded-full border border-border bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition-smooth hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-60" />
+          </div>
         </div>
-        <OfflineBanner />
       </header>
 
       <main className="bg-warm-glow flex-1">
@@ -30,14 +29,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       </main>
 
       <footer className="border-t border-border bg-card px-5 py-5 text-center">
-        <a
-          href={`https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(window.location.hostname)}`}
-          target="_blank"
-          rel="noreferrer"
-          className="text-sm text-muted-foreground transition-smooth hover:text-foreground"
-        >
-          © {new Date().getFullYear()}. Built with love using caffeine.ai
-        </a>
+        <p className="text-sm text-muted-foreground">
+          © {new Date().getFullYear()} ഉമ്മച്ചി വെബ്
+        </p>
       </footer>
     </div>
   );
