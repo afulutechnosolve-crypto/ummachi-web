@@ -45,5 +45,6 @@
 - public/sw.js caches the app shell, fonts, icons, manifest and env.json, and falls back to /index.html for offline navigations so /sheet/$id deep links work offline.
 - useSyncExternalStore getSnapshot must return a stable reference; syncQueue memoizes derived arrays by a version counter or React loops forever.
 - Offline writes use negative temp ids; later edits and deletes of a temp record fold into its queued create op so the server sees one call.
-- Offline session restore relies on the platform AuthClient IndexedDB restore; lastPrincipal() in offlineStore.ts is written but never read.
+- Supabase sessions are restored from browser storage; an existing session can open the local ledger offline, and refresh is attempted when connectivity returns.
+- Supabase UUID primary keys are retained. Generated numeric `app_id` columns keep the existing bigint-based UI and offline temporary IDs compatible; `entries.sheet_app_id` is bridged to the UUID sheet foreign key by a trigger.
 - The entry form shows example placeholder text containing the words Vegetables and Milk, so e2e checks must not use expectNoText on those words.
