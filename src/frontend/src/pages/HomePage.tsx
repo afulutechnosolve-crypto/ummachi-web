@@ -7,7 +7,7 @@ import { useSheets } from "@/hooks/useSheets";
 import { useNavigate } from "@tanstack/react-router";
 import { BookOpen, Plus, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
-import type { SheetSummary } from "@/backend";
+import type { SheetSummary } from "@/lib/ledger";
 
 export default function HomePage() {
   const navigate = useNavigate();
