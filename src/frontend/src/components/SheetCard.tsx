@@ -1,4 +1,4 @@
-import type { SheetSummary } from "@/backend";
+import type { SheetSummary } from "@/lib/ledger";
 import { formatRupees, formatSheetDate } from "@/lib/format";
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
