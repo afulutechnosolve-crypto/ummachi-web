@@ -1,4 +1,5 @@
 import { AuthenticatedApp } from "@/components/InternetIdentity";
+import { PinLockGate, PinLockProvider } from "@/components/PinLock";
 import HomePage from "@/pages/HomePage";
 import SheetPage from "@/pages/SheetPage";
 import {
@@ -27,7 +28,11 @@ export default function App() {
       className="flex min-h-dvh flex-col items-center justify-center gap-5 bg-warm-glow px-6 text-center text-foreground"
       buttonClassName="h-14 rounded-full bg-primary px-8 text-lg font-semibold text-primary-foreground shadow-elevated transition-smooth hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-60"
     >
-      <RouterProvider router={router} />
+      <PinLockProvider>
+        <PinLockGate>
+          <RouterProvider router={router} />
+        </PinLockGate>
+      </PinLockProvider>
     </AuthenticatedApp>
   );
 }
