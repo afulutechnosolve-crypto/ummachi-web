@@ -1,4 +1,5 @@
 import { SignInButton } from "@/components/InternetIdentity";
+import { PinSettingsButton } from "@/components/PinLock";
 import { useSyncDriver } from "@/hooks/useSyncDriver";
 import type { ReactNode } from "react";
 
@@ -14,7 +15,10 @@ export function AppShell({ children }: { children: ReactNode }) {
               ഉമ്മച്ചി വെബ്
             </h1>
           </div>
-          <SignInButton className="shrink-0 rounded-full border border-border bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition-smooth hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-60" />
+          <div className="flex shrink-0 items-center gap-2">
+            <PinSettingsButton />
+            <SignInButton className="rounded-full border border-border bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition-smooth hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-60" />
+          </div>
         </div>
       </header>
 
