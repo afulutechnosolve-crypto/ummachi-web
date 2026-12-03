@@ -1,4 +1,4 @@
-import { type Entry, TransactionType } from "@/backend";
+import { type Entry, TransactionType } from "@/lib/ledger";
 import {
   AlertDialog,
   AlertDialogAction,
