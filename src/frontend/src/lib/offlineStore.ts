@@ -1,33 +1,13 @@
-import type { Entry, SheetSummary } from "@/backend";
+import type { Entry, SheetSummary } from "@/lib/ledger";
 
-/**
- * Per-principal local mirror of the ledger. Every key is namespaced by the
- * signed-in principal so one user's cached records are never readable by
- * another user on the same device.
- */
-
-const PREFIX = "ummachi.offline.v1";
+const PREFIX = "ummachi.offline.v2";
 
 export type PendingOp =
   | { kind: "createSheet"; tempId: string; name: string; date: string }
   | { kind: "updateSheet"; sheetId: string; name: string; date: string }
   | { kind: "deleteSheet"; sheetId: string }
-  | {
-      kind: "addEntry";
-      tempId: string;
-      sheetId: string;
-      description: string;
-      transactionType: "moneyIn" | "moneyOut";
-      amount: string;
-    }
-  | {
-      kind: "updateEntry";
-      entryId: string;
-      sheetId: string;
-      description: string;
-      transactionType: "moneyIn" | "moneyOut";
-      amount: string;
-    }
+  | { kind: "addEntry"; tempId: string; sheetId: string; description: string; transactionType: "moneyIn" | "moneyOut"; amount: string }
+  | { kind: "updateEntry"; entryId: string; sheetId: string; description: string; transactionType: "moneyIn" | "moneyOut"; amount: string }
   | { kind: "deleteEntry"; entryId: string; sheetId: string };
 
 export interface OfflineSnapshot {
@@ -37,10 +17,9 @@ export interface OfflineSnapshot {
   updatedAt: number;
 }
 
-function key(principal: string, suffix: string): string {
-  return `${PREFIX}:${principal}:${suffix}`;
+function key(userId: string, suffix: string): string {
+  return `${PREFIX}:${userId}:${suffix}`;
 }
-
 function readJson<T>(storageKey: string): T | null {
   try {
     const raw = localStorage.getItem(storageKey);
@@ -49,16 +28,13 @@ function readJson<T>(storageKey: string): T | null {
     return null;
   }
 }
-
 function writeJson(storageKey: string, value: unknown): void {
   try {
     localStorage.setItem(storageKey, JSON.stringify(value));
   } catch {
-    /* storage full or unavailable — the app still works online */
+    // Storage can be full or disabled; online saving remains available.
   }
 }
-
-/** JSON reviver that restores bigint fields serialized as strings. */
 function reviveSheet(raw: Record<string, unknown>): SheetSummary {
   return {
     id: BigInt(raw.id as string),
@@ -68,9 +44,9 @@ function reviveSheet(raw: Record<string, unknown>): SheetSummary {
     totalOut: BigInt(raw.totalOut as string),
     balance: BigInt(raw.balance as string),
     createdAt: BigInt(raw.createdAt as string),
+    sheetType: (raw.sheetType as "kadam" | "payed") ?? "kadam",
   };
 }
-
 function reviveEntry(raw: Record<string, unknown>): Entry {
   return {
     id: BigInt(raw.id as string),
@@ -81,14 +57,13 @@ function reviveEntry(raw: Record<string, unknown>): Entry {
     createdAt: BigInt(raw.createdAt as string),
   };
 }
-
-export function loadSnapshot(principal: string): OfflineSnapshot | null {
+export function loadSnapshot(userId: string): OfflineSnapshot | null {
   const raw = readJson<{
     sheets: Record<string, unknown>[];
     entriesBySheet: Record<string, Record<string, unknown>[]>;
     pending: PendingOp[];
     updatedAt: number;
-  }>(key(principal, "snapshot"));
+  }>(key(userId, "snapshot"));
   if (!raw) return null;
   const entriesBySheet: Record<string, Entry[]> = {};
   for (const [sheetId, list] of Object.entries(raw.entriesBySheet ?? {})) {
@@ -97,48 +72,20 @@ export function loadSnapshot(principal: string): OfflineSnapshot | null {
   return {
     sheets: (raw.sheets ?? []).map(reviveSheet),
     entriesBySheet,
-    pending: raw.pending ?? [],
+    pending: raw.pending ?? readJson<PendingOp[]>(key(userId, "pending")) ?? [],
     updatedAt: raw.updatedAt ?? 0,
   };
 }
-
-export function saveSnapshot(
-  principal: string,
-  snapshot: OfflineSnapshot,
-): void {
-  writeJson(key(principal, "snapshot"), snapshot);
+export function saveSnapshot(userId: string, snapshot: OfflineSnapshot): void {
+  writeJson(key(userId, "snapshot"), snapshot);
 }
-
-export function loadPending(principal: string): PendingOp[] {
-  return readJson<PendingOp[]>(key(principal, "pending")) ?? [];
+export function loadPending(userId: string): PendingOp[] {
+  return readJson<PendingOp[]>(key(userId, "pending")) ?? [];
 }
-
-export function savePending(principal: string, pending: PendingOp[]): void {
-  writeJson(key(principal, "pending"), pending);
+export function savePending(userId: string, pending: PendingOp[]): void {
+  writeJson(key(userId, "pending"), pending);
 }
-
-/** Remember the last principal so the app can open offline without a network sign-in. */
-export function rememberPrincipal(principal: string): void {
-  writeJson(key("__meta", "lastPrincipal"), principal);
-}
-
-export function lastPrincipal(): string | null {
-  return readJson<string>(key("__meta", "lastPrincipal"));
-}
-
-export function clearPrincipal(): void {
-  try {
-    localStorage.removeItem(key("__meta", "lastPrincipal"));
-  } catch {
-    /* ignore */
-  }
-}
-
-/** Recompute a sheet's totals from its entries so offline edits show immediately. */
-export function withTotals(
-  sheet: SheetSummary,
-  entries: Entry[],
-): SheetSummary {
+export function withTotals(sheet: SheetSummary, entries: Entry[]): SheetSummary {
   let totalIn = 0n;
   let totalOut = 0n;
   for (const entry of entries) {
