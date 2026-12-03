@@ -9,7 +9,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useDeleteSheet } from "@/hooks/useSheets";
-import type { SheetSummary } from "@/backend";
+import type { SheetSummary } from "@/lib/ledger";
 
 export function DeleteSheetDialog({
   sheet,
